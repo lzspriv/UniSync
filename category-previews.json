@@ -1582,6 +1582,13 @@
     "label": "資訊工程學系-最新消息",
     "announcements": [
       {
+        "title": "【115學年度第二學期課表】",
+        "url": "https://www.csie.ntnu.edu.tw/index.php/2026/12/08/2026-12-08/",
+        "date": "2026-12-08",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "【重要更正公告】116 學年度碩士班 STEM 專班複試名單",
         "url": "https://www.csie.ntnu.edu.tw/index.php/2026/12/02/2026-12-02/",
         "date": "2026-12-02",
@@ -1608,19 +1615,19 @@
         "date": "2026-11-16",
         "date_label": "發布日期",
         "summary": ""
-      },
-      {
-        "title": "【於外校系修習本系核心必修及系選修課程申請】本期申請時間至12月14日止",
-        "url": "https://www.csie.ntnu.edu.tw/index.php/2026/11/10/20261110-2/",
-        "date": "2026-11-10",
-        "date_label": "發布日期",
-        "summary": ""
       }
     ]
   },
   "csie_announcement": {
     "label": "資訊工程學系-系所公告",
     "announcements": [
+      {
+        "title": "【115學年度第二學期課表】",
+        "url": "https://www.csie.ntnu.edu.tw/index.php/2026/12/08/2026-12-08/",
+        "date": "2026-12-08",
+        "date_label": "發布日期",
+        "summary": ""
+      },
       {
         "title": "【重要更正公告】116 學年度碩士班 STEM 專班複試名單",
         "url": "https://www.csie.ntnu.edu.tw/index.php/2026/12/02/2026-12-02/",
@@ -1646,13 +1653,6 @@
         "title": "【116 學年度特殊選才逕取暨複試名單】",
         "url": "https://www.csie.ntnu.edu.tw/index.php/2026/11/16/2026-11-16/",
         "date": "2026-11-16",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "【於外校系修習本系核心必修及系選修課程申請】本期申請時間至12月14日止",
-        "url": "https://www.csie.ntnu.edu.tw/index.php/2026/11/10/20261110-2/",
-        "date": "2026-11-10",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -3171,35 +3171,35 @@
       {
         "title": "臺師大英語配音競賽決賽登場 17組隊伍展現聲音表演實力",
         "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25188",
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "date_label": "發布日期",
         "summary": ""
       },
       {
         "title": "讓世界在師大相遇 臺師大榮獲115年度境外學生輔導工作績優學校",
         "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25192",
-        "date": "2026-12-07",
+        "date": "2026-12-08",
         "date_label": "發布日期",
         "summary": ""
       },
       {
-        "title": "教發中心AI高效工作術工作坊 從工作流到自動化、打造AI協作新思維",
-        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25193",
-        "date": "2026-12-07",
+        "title": "臺師大韓國學研究中心辦理韓語聊天室 帶領學生探索韓國語言與文化",
+        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25198",
+        "date": "2026-12-08",
         "date_label": "發布日期",
         "summary": ""
       },
       {
-        "title": "臺師大領隊跨校合作奪觀光研究首獎 副總統蕭美琴接見肯定學子創意",
-        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25195",
-        "date": "2026-12-07",
+        "title": "從5歲玩到91歲 臺師大高齡夢想市集暨全齡運動會活力登場",
+        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25199",
+        "date": "2026-12-08",
         "date_label": "發布日期",
         "summary": ""
       },
       {
-        "title": "健康中心辦理芳香療法工作坊 帶領教職員從嗅覺探索情緒調節",
-        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25196",
-        "date": "2026-12-07",
+        "title": "冬日築夢・薑心相遇 男二舍住宿生歡樂體驗薑餅人手作樂趣",
+        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25200",
+        "date": "2026-12-08",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -16319,6 +16319,13 @@
     "label": "華語文教學系-最新消息",
     "announcements": [
       {
+        "title": "[Academic Forum] December 10｜Intelligence Beyond Words: Language and Critical Thinking in the Age of AI",
+        "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/12/08/20261210/",
+        "date": "2026-12-08",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "【學術論壇】12/10 言外之智：AI 時代的語言與思辨論壇，歡迎踴躍報名！",
         "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/11/26/1151210-speech/",
         "date": "2026-11-26",
@@ -16343,13 +16350,6 @@
         "title": "【招生公告】116學年度碩士班招生入學（2027年9月入學）自11月10日起開放網路報名",
         "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/11/10/1151110/",
         "date": "2026-11-10",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "【活動公告】國際華語與文化組2026中文說故事比賽，即日起開始報名，歡迎踴躍參加。",
-        "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/11/05/1151116-storytelling/",
-        "date": "2026-11-05",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -16399,6 +16399,13 @@
     "label": "華語文教學系-國際交流",
     "announcements": [
       {
+        "title": "[Academic Forum] December 10｜Intelligence Beyond Words: Language and Critical Thinking in the Age of AI",
+        "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/12/08/20261210/",
+        "date": "2026-12-08",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "【優華語計畫學伴招募】美國馬里蘭大學學生來臺交流活動學伴招募",
         "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/11/17/1151117/",
         "date": "2026-11-17",
@@ -16425,19 +16432,19 @@
         "date": "2025-10-15",
         "date_label": "發布日期",
         "summary": ""
-      },
-      {
-        "title": "【公告】114年臺灣優華語計畫華語教師赴國外學校任教甄選公告–加拿大英屬哥倫比亞大學",
-        "url": "https://www.tcsl.ntnu.edu.tw/index.php/2025/10/09/1141009/",
-        "date": "2025-10-09",
-        "date_label": "發布日期",
-        "summary": ""
       }
     ]
   },
   "tcsl_academic": {
     "label": "華語文教學系-學術活動",
     "announcements": [
+      {
+        "title": "[Academic Forum] December 10｜Intelligence Beyond Words: Language and Critical Thinking in the Age of AI",
+        "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/12/08/20261210/",
+        "date": "2026-12-08",
+        "date_label": "發布日期",
+        "summary": ""
+      },
       {
         "title": "【學術論壇】12/10 言外之智：AI 時代的語言與思辨論壇，歡迎踴躍報名！",
         "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/11/26/1151210-speech/",
@@ -16463,13 +16470,6 @@
         "title": "【學術演講】「我的兩門華文課」將於10月29日下午舉行，即日起報名至額滿為止。",
         "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/10/27/115102speech/",
         "date": "2026-10-27",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "【徵稿公告】2027華語文教學研究生跨校論壇徵稿",
-        "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/10/21/1160327/",
-        "date": "2026-10-21",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -19710,6 +19710,13 @@
     "label": "學生住宿服務中心-最新消息",
     "announcements": [
       {
+        "title": "冬日築夢・薑心相遇 男二舍住宿生歡樂體驗薑餅人手作樂趣 Winter Dreams & Gingerbread Delights Male Dorm 2 Residents Enjoy a Fun Gingerbread Cookie-Making Experience",
+        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25200",
+        "date": "2026-12-08",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "冬至傳暖意、湯圓聚情誼 男二舍百位住宿生共度冬日佳節 Sharing Warmth on the Winter Solstice: 100 Male Dorm 2 Residents Gather to Celebrate the Winter Season with Tangyuan",
         "url": "https://pr.ntnu.edu.tw/ntnunews/index.php?mode=data&id=25191",
         "date": "2026-12-07",
@@ -19733,13 +19740,6 @@
       {
         "title": "未依規定繳交115學年度第2學期住宿費床位註銷名單(115.12.3) List of Dormitory Bed Assignments Cancelled Due to Non-Payment of Accommodation Fees for the Second Semester of the 2026–2027 Academic Year (December 3, 2026)",
         "url": "https://dorm.sa.ntnu.edu.tw/%e6%9c%aa%e4%be%9d%e8%a6%8f%e5%ae%9a%e7%b9%b3%e4%ba%a4115%e5%ad%b8%e5%b9%b4%e5%ba%a6%e7%ac%ac2%e5%ad%b8%e6%9c%9f%e4%bd%8f%e5%ae%bf%e8%b2%bb%e5%ba%8a%e4%bd%8d%e8%a8%bb%e9%8a%b7%e5%90%8d%e5%96%ae115-12/",
-        "date": "2026-12-03",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "116年寒假住宿抽籤結果及注意事項 2027 Winter Break Accommodation Lottery Results and Important Information",
-        "url": "https://dorm.sa.ntnu.edu.tw/116%e5%b9%b4%e5%af%92%e5%81%87%e4%bd%8f%e5%ae%bf%e6%8a%bd%e7%b1%a4%e7%b5%90%e6%9e%9c%e5%8f%8a%e6%b3%a8%e6%84%8f%e4%ba%8b%e9%a0%85-2027-winter-break-accommodation-lottery-results-and-important-inform/",
         "date": "2026-12-03",
         "date_label": "發布日期",
         "summary": ""
@@ -21386,6 +21386,13 @@
     "label": "永續發展中心-最新消息",
     "announcements": [
       {
+        "title": "12/10（四）永續怎麼續？-從青年行動經驗談起，政府還能做什麼？",
+        "url": "https://www.sdgs.ntnu.edu.tw/%e6%b0%b8%e7%ba%8c%e6%80%8e%e9%ba%bc%e7%ba%8c%ef%bc%9f-%e5%be%9e%e9%9d%92%e5%b9%b4%e8%a1%8c%e5%8b%95%e7%b6%93%e9%a9%97%e8%ab%87%e8%b5%b7%ef%bc%8c%e6%94%bf%e5%ba%9c%e9%82%84%e8%83%bd%e5%81%9a%e4%bb%80/",
+        "date": "2026-12-08",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "永續所攜手《遠見》解析COP31氣候治理變局 產官學聚焦六大議題開拓臺灣永續新契機",
         "url": "https://www.sdgs.ntnu.edu.tw/%e6%b0%b8%e7%ba%8c%e6%89%80%e6%94%9c%e6%89%8b%e3%80%8a%e9%81%a0%e8%a6%8b%e3%80%8b%e8%a7%a3%e6%9e%90cop31%e6%b0%a3%e5%80%99%e6%b2%bb%e7%90%86%e8%ae%8a%e5%b1%80%e3%80%80%e7%94%a2%e5%ae%98%e5%ad%b8/",
         "date": "2026-12-04",
@@ -21409,13 +21416,6 @@
       {
         "title": "臺師大榮獲2026臺灣永續績優大學獎 三項THE永續指標躋身全球百大",
         "url": "https://www.sdgs.ntnu.edu.tw/%e8%87%ba%e5%b8%ab%e5%a4%a7%e6%a6%ae%e7%8d%b22026%e8%87%ba%e7%81%a3%e6%b0%b8%e7%ba%8c%e7%b8%be%e5%84%aa%e5%a4%a7%e5%ad%b8%e7%8d%8e-%e4%b8%89%e9%a0%85the%e6%b0%b8%e7%ba%8c%e6%8c%87%e6%a8%99%e8%ba%8b/",
-        "date": "2026-11-27",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "臺師大地科與設計跨域大串連 以臺灣循環產業優勢共創亞洲藍色永續未來",
-        "url": "https://www.sdgs.ntnu.edu.tw/%e8%87%ba%e5%b8%ab%e5%a4%a7%e5%9c%b0%e7%a7%91%e8%88%87%e8%a8%ad%e8%a8%88%e8%b7%a8%e5%9f%9f%e5%a4%a7%e4%b8%b2%e9%80%a3%e3%80%80%e4%bb%a5%e8%87%ba%e7%81%a3%e5%be%aa%e7%92%b0%e7%94%a2%e6%a5%ad%e5%84%aa/",
         "date": "2026-11-27",
         "date_label": "發布日期",
         "summary": ""
@@ -21612,13 +21612,6 @@
     "label": "體育室-最新消息",
     "announcements": [
       {
-        "title": "【全校運動會競賽獎金及獎品領取公告】",
-        "url": "https://www.phr.ntnu.edu.tw/zh_tw/news/-%E5%85%A8%E6%A0%A1%E9%81%8B%E5%8B%95%E6%9C%83%E7%AB%B6%E8%B3%BD%E7%8D%8E%E9%87%91%E5%8F%8A%E7%8D%8E%E5%93%81%E9%A0%98%E5%8F%96%E5%85%AC%E5%91%8A-34944800",
-        "date": "2026-12-04",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
         "title": "系際盃第二種子決賽晉級籤位重新抽籤說明暨致歉公告",
         "url": "https://www.phr.ntnu.edu.tw/zh_tw/news/%E7%B3%BB%E9%9A%9B%E7%9B%83%E7%AC%AC%E4%BA%8C%E7%A8%AE%E5%AD%90%E6%B1%BA%E8%B3%BD%E6%99%89%E7%B4%9A%E7%B1%A4%E4%BD%8D%E9%87%8D%E6%96%B0%E6%8A%BD%E7%B1%A4%E8%AA%AA%E6%98%8E%E6%9A%A8%E8%87%B4%E6%AD%89%E5%85%AC%E5%91%8A-27824041",
         "date": "2026-12-03",
@@ -21637,13 +21630,6 @@
   "phr_proclamation": {
     "label": "體育室-體育室公告",
     "announcements": [
-      {
-        "title": "【全校運動會競賽獎金及獎品領取公告】",
-        "url": "https://www.phr.ntnu.edu.tw/zh_tw/news/proclamation/-%E5%85%A8%E6%A0%A1%E9%81%8B%E5%8B%95%E6%9C%83%E7%AB%B6%E8%B3%BD%E7%8D%8E%E9%87%91%E5%8F%8A%E7%8D%8E%E5%93%81%E9%A0%98%E5%8F%96%E5%85%AC%E5%91%8A-34944800",
-        "date": "2026-12-04",
-        "date_label": "發布日期",
-        "summary": ""
-      },
       {
         "title": "國立臺灣師範大學攜手財團法人中技社 致力提升運動訓練環境",
         "url": "https://www.phr.ntnu.edu.tw/zh_tw/news/proclamation/%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%B8%AB%E7%AF%84%E5%A4%A7%E5%AD%B8%E6%94%9C%E6%89%8B%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E4%B8%AD%E6%8A%80%E7%A4%BE-%E8%87%B4%E5%8A%9B%E6%8F%90%E5%8D%87%E9%81%8B%E5%8B%95%E8%A8%93%E7%B7%B4%E7%92%B0%E5%A2%83%0D%0A-30458886",
@@ -22358,7 +22344,7 @@
       {
         "title": "查詢各項獎助學金~~獎學金管理系統",
         "url": "https://assistance.sa.ntnu.edu.tw/%e7%8d%8e%e5%ad%b8%e9%87%91%e7%ae%a1%e7%90%86%e7%b3%bb%e7%b5%b1/",
-        "date": "2026-05-27",
+        "date": "2026-12-08",
         "date_label": "發布日期",
         "summary": ""
       },
@@ -23394,6 +23380,13 @@
         "summary": ""
       },
       {
+        "title": "冬日築夢・薑心相遇 男二舍住宿生歡樂體驗薑餅人手作樂趣 Winter Dreams & Gingerbread Delights Male Dorm 2 Residents Enjoy a …",
+        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25200",
+        "date": "2026-12-08",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "冬至傳暖意、湯圓聚情誼 男二舍百位住宿生共度冬日佳節 Sharing Warmth on the Winter Solstice: 100 Male Dorm 2 Residents Gather t…",
         "url": "https://pr.ntnu.edu.tw/ntnunews/index.php?mode=data&id=25191",
         "date": "2026-12-07",
@@ -23403,13 +23396,6 @@
       {
         "title": "Payment time of accommodation fee for the 2027 Winter Break",
         "url": "https://dorm.sa.ntnu.edu.tw/payment-time-of-accommodation-fee-for-the-2027-winter-break/",
-        "date": "2026-12-04",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "116年寒假住宿費繳費時間~",
-        "url": "https://dorm.sa.ntnu.edu.tw/116%e5%b9%b4%e5%af%92%e5%81%87%e4%bd%8f%e5%ae%bf%e8%b2%bb%e7%b9%b3%e8%b2%bb%e6%99%82%e9%96%93/",
         "date": "2026-12-04",
         "date_label": "發布日期",
         "summary": ""
@@ -23540,6 +23526,13 @@
     "label": "學生住宿服務中心-宿舍活動",
     "announcements": [
       {
+        "title": "冬日築夢・薑心相遇 男二舍住宿生歡樂體驗薑餅人手作樂趣 Winter Dreams & Gingerbread Delights Male Dorm 2 Residents Enjoy a Fun Gingerbread Cookie-Making Experience",
+        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25200",
+        "date": "2026-12-08",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "冬至傳暖意、湯圓聚情誼 男二舍百位住宿生共度冬日佳節 Sharing Warmth on the Winter Solstice: 100 Male Dorm 2 Residents Gather to Celebrate the Winter Season with Tangyuan",
         "url": "https://pr.ntnu.edu.tw/ntnunews/index.php?mode=data&id=25191",
         "date": "2026-12-07",
@@ -23563,13 +23556,6 @@
       {
         "title": "女一舍期初大會 共築溫馨宿舍新篇章 Women’s Dorm 1 Welcomes New Semester with Community Gathering",
         "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=24939&keywords=%25E5%25A5%25B3%25E4%25B8%2580%25E8%2588%258D",
-        "date": "2026-11-26",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "女一舍迎新派對登場 從食、衣、住探索永續生活 Women’s Dorm 1 Welcome Party Promotes Sustainable Living Through Food, Clothing, and Housing",
-        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=24938&keywords=%25E5%25A5%25B3%25E4%25B8%2580%25E8%2588%258D",
         "date": "2026-11-26",
         "date_label": "發布日期",
         "summary": ""
