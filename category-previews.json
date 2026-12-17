@@ -3169,6 +3169,13 @@
     "label": "公共事務中心-師大新聞",
     "announcements": [
       {
+        "title": "臺師大教育行政人才培育計畫展現成果 114年高普考錄取42人創近年新高",
+        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25032",
+        "date": "2026-12-18",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "臺師大推動AI數位平權2.0 建立自有地端算力 先開放教職員免費使用 守護研究成果及機敏資料",
         "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25237",
         "date": "2026-12-17",
@@ -3192,13 +3199,6 @@
       {
         "title": "實習故事競賽成果展暨頒獎典禮 展現學生職場學習與成長歷程",
         "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25246",
-        "date": "2026-12-17",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "科技活化環保 女一舍舊衣工作坊結合AI發揮永續創意",
-        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25247",
         "date": "2026-12-17",
         "date_label": "發布日期",
         "summary": ""
@@ -4770,13 +4770,6 @@
         "summary": ""
       },
       {
-        "title": "【學術演講公告】本系12/16（三）專題演講系列（共兩場）",
-        "url": "https://www.epc.ntnu.edu.tw/Front/NEW/Academic/News.aspx?id=nczTcFIYBNg=&Sn=1505&title=【學術演講公告】本系12/16（三）專題演講系列（共兩場）",
-        "date": "2026-12-11",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
         "title": "公告本系115學年度第1學期碩士班研究生 陳采妮 論文考試",
         "url": "https://www.epc.ntnu.edu.tw/Front/NEW/Academic/News.aspx?id=nczTcFIYBNg=&Sn=1503&title=公告本系115學年度第1學期碩士班研究生 陳采妮 論文考試",
         "date": "2026-12-10",
@@ -4786,6 +4779,13 @@
       {
         "title": "公告本系115學年度第1學期碩士班研究生 蘇揚鈞、曾怡瑄 論文考試",
         "url": "https://www.epc.ntnu.edu.tw/Front/NEW/Academic/News.aspx?id=nczTcFIYBNg=&Sn=1499&title=公告本系115學年度第1學期碩士班研究生 蘇揚鈞、曾怡瑄 論文考試",
+        "date": "2026-12-04",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
+        "title": "公告本系115學年度第1學期博士班研究生 楊里祥、呂芳遠 論文計畫考試",
+        "url": "https://www.epc.ntnu.edu.tw/Front/NEW/Academic/News.aspx?id=nczTcFIYBNg=&Sn=1498&title=公告本系115學年度第1學期博士班研究生 楊里祥、呂芳遠 論文計畫考試",
         "date": "2026-12-04",
         "date_label": "發布日期",
         "summary": ""
@@ -19957,13 +19957,6 @@
         "summary": ""
       },
       {
-        "title": "【轉知】國立臺灣大學舉辦115年第6次「臺灣歐盟論壇」",
-        "url": "https://www.acad.ntnu.edu.tw/zh_tw/ord/1news/1104/-%E8%BD%89%E7%9F%A5-%E5%9C%8B%E7%AB%8B%E8%87%BA%E7%81%A3%E5%A4%A7%E5%AD%B8%E8%88%89%E8%BE%A6115%E5%B9%B4%E7%AC%AC6%E6%AC%A1-%E8%87%BA%E7%81%A3%E6%AD%90%E7%9B%9F%E8%AB%96%E5%A3%87-44396524",
-        "date": "2026-12-09",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
         "title": "【轉知】國立中央大學辦理「蓋婭科普講座系列(GAIA STEM Lecture Series)」第66場線上講座",
         "url": "https://www.acad.ntnu.edu.tw/zh_tw/ord/1news/1104/-%E8%BD%89%E7%9F%A5-%E5%9C%8B%E7%AB%8B%E4%B8%AD%E5%A4%AE%E5%A4%A7%E5%AD%B8%E8%BE%A6%E7%90%86-%E8%93%8B%E5%A9%AD%E7%A7%91%E6%99%AE%E8%AC%9B%E5%BA%A7%E7%B3%BB%E5%88%97-GAIA-STEM-Lecture-Series-%E7%AC%AC66%E5%A0%B4%E7%B7%9A%E4%B8%8A%E8%AC%9B%E5%BA%A7-99952744",
         "date": "2026-12-03",
@@ -19981,6 +19974,13 @@
         "title": "【轉知】城市學校財團法人臺北城市科技大學主辦「2027年工程科技應用研討會」徵稿啟事",
         "url": "https://www.acad.ntnu.edu.tw/zh_tw/ord/1news/1104/-%E8%BD%89%E7%9F%A5-%E5%9F%8E%E5%B8%82%E5%AD%B8%E6%A0%A1%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E8%87%BA%E5%8C%97%E5%9F%8E%E5%B8%82%E7%A7%91%E6%8A%80%E5%A4%A7%E5%AD%B8%E4%B8%BB%E8%BE%A6-2027%E5%B9%B4%E5%B7%A5%E7%A8%8B%E7%A7%91%E6%8A%80%E6%87%89%E7%94%A8%E7%A0%94%E8%A8%8E%E6%9C%83-%E5%BE%B5%E7%A8%BF%E5%95%9F%E4%BA%8B-99533017",
         "date": "2026-11-02",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
+        "title": "【轉知】高雄市立空中大學辦理「第19屆城市學學術研討會-AI治理 淨零永續」徵稿資訊",
+        "url": "https://www.acad.ntnu.edu.tw/zh_tw/ord/1news/1104/-%E8%BD%89%E7%9F%A5-%E9%AB%98%E9%9B%84%E5%B8%82%E7%AB%8B%E7%A9%BA%E4%B8%AD%E5%A4%A7%E5%AD%B8%E8%BE%A6%E7%90%86-%E7%AC%AC19%E5%B1%86%E5%9F%8E%E5%B8%82%E5%AD%B8%E5%AD%B8%E8%A1%93%E7%A0%94%E8%A8%8E%E6%9C%83-AI%E6%B2%BB%E7%90%86-%E6%B7%A8%E9%9B%B6%E6%B0%B8%E7%BA%8C-%E5%BE%B5%E7%A8%BF%E8%B3%87%E8%A8%8A-19276302",
+        "date": "2026-10-08",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -21000,9 +21000,9 @@
         "summary": ""
       },
       {
-        "title": "115學年度第1學期「師資生教學實務能力檢測」錄取名單(含教師甄試模擬口試)暨教學演示題目公告",
-        "url": "https://tecs.otecs.ntnu.edu.tw/page.aspx?t=news&id=561",
-        "date": "2026-09-30",
+        "title": "115學年度中等資優教育學程（二招）甄選簡章公告，歡迎踴躍報名！",
+        "url": "https://tecs.otecs.ntnu.edu.tw/page.aspx?t=news&id=538",
+        "date": "2026-09-29",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -21063,13 +21063,6 @@
         "summary": ""
       },
       {
-        "title": "115學年度第1學期「師資生教學實務能力檢測」錄取名單(含教師甄試模擬口試)暨教學演示題目公告",
-        "url": "https://tecs.otecs.ntnu.edu.tw/page.aspx?t=news&id=561",
-        "date": "2026-09-30",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
         "title": "【公告】本校115學年度第1學期教甄備考團錄取名單",
         "url": "https://tecs.otecs.ntnu.edu.tw/page.aspx?t=news&id=600",
         "date": "2026-08-24",
@@ -21087,6 +21080,13 @@
         "title": "【公告教育部函文】有關本土語文教育實習機構與教學實習輔導教師擇選一案",
         "url": "https://tecs.otecs.ntnu.edu.tw/page.aspx?t=news&id=354",
         "date": "2022-04-08",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
+        "title": "【重要公告】實習期間不得參加教檢考試",
+        "url": "https://tecs.otecs.ntnu.edu.tw/page.aspx?t=news&id=171",
+        "date": "2018-09-17",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -24085,9 +24085,9 @@
         "summary": ""
       },
       {
-        "title": "【國科會】116年「科普產品製播推廣產學合作計畫」補助案，自115年10月1日起受理申請",
-        "url": "https://www.acad.ntnu.edu.tw/zh_tw/dril/4downs1/dnews2/-%E5%9C%8B%E7%A7%91%E6%9C%83-116%E5%B9%B4-%E7%A7%91%E6%99%AE%E7%94%A2%E5%93%81%E8%A3%BD%E6%92%AD%E6%8E%A8%E5%BB%A3%E7%94%A2%E5%AD%B8%E5%90%88%E4%BD%9C%E8%A8%88%E7%95%AB-%E8%A3%9C%E5%8A%A9%E6%A1%88-%E8%87%AA115%E5%B9%B410%E6%9C%881%E6%97%A5%E8%B5%B7%E5%8F%97%E7%90%86%E7%94%B3%E8%AB%8B-28992713",
-        "date": "2026-09-29",
+        "title": "【國科會】「運動科技產學合作成果驗證及擴散試辦計畫」徵求一案，鼓勵過去執行國科會運動科技產學合作計畫已結案者提出計畫申請，請查照。",
+        "url": "https://www.acad.ntnu.edu.tw/zh_tw/dril/4downs1/dnews2/-%E5%9C%8B%E7%A7%91%E6%9C%83-%E9%81%8B%E5%8B%95%E7%A7%91%E6%8A%80%E7%94%A2%E5%AD%B8%E5%90%88%E4%BD%9C%E6%88%90%E6%9E%9C%E9%A9%97%E8%AD%89%E5%8F%8A%E6%93%B4%E6%95%A3%E8%A9%A6%E8%BE%A6%E8%A8%88%E7%95%AB-%E5%BE%B5%E6%B1%82%E4%B8%80%E6%A1%88-%E9%BC%93%E5%8B%B5%E9%81%8E%E5%8E%BB%E5%9F%B7%E8%A1%8C%E5%9C%8B%E7%A7%91%E6%9C%83%E9%81%8B%E5%8B%95%E7%A7%91%E6%8A%80%E7%94%A2%E5%AD%B8%E5%90%88%E4%BD%9C%E8%A8%88%E7%95%AB%E5%B7%B2%E7%B5%90%E6%A1%88%E8%80%85%E6%8F%90%E5%87%BA%E8%A8%88%E7%95%AB%E7%94%B3%E8%AB%8B-%E8%AB%8B%E6%9F%A5%E7%85%A7-81274677",
+        "date": "2025-12-09",
         "date_label": "發布日期",
         "summary": ""
       }
