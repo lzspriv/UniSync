@@ -3209,6 +3209,14 @@
     "label": "公共事務中心-活動預告",
     "announcements": [
       {
+        "title": "教育部iGER 2.0通識課程補助徵件（1/16截止）",
+        "url": "https://pr.ntnu.edu.tw/chirpy/ntnu_event.php?event=10963",
+        "date": "2026-12-21",
+        "date_label": "新增日期",
+        "summary": "活動時間：2026-12-21 ~ 2027-01-16 23:59 / 地點：線上收件，以電子郵件寄送",
+        "show_summary": true
+      },
+      {
         "title": "創業計畫書撰寫攻略線上課程（長富管理顧問林懿庭執行長）",
         "url": "https://pr.ntnu.edu.tw/chirpy/ntnu_event.php?event=10962",
         "date": "2026-12-18",
@@ -3238,14 +3246,6 @@
         "date": "2026-12-15",
         "date_label": "新增日期",
         "summary": "活動時間：2026-12-28 10:00 ~ 2027-01-29 15:10 / 地點：台大綜合體育館",
-        "show_summary": true
-      },
-      {
-        "title": "和平校區116年寒假教職員工生運動班報名時間1/4開放囉!",
-        "url": "https://pr.ntnu.edu.tw/chirpy/ntnu_event.php?event=10955",
-        "date": "2026-12-11",
-        "date_label": "新增日期",
-        "summary": "活動時間：2027-01-04 08:00 ~ 2027-01-10 23:59 / 地點：體育館、網球場、游泳館",
         "show_summary": true
       }
     ]
