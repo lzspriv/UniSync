@@ -3,6 +3,13 @@
     "label": "數學系-最新消息",
     "announcements": [
       {
+        "title": "[課程資訊] 115-2 預排課表更新公告（1222更新）",
+        "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/11/16/115-2-course-announcement/",
+        "date": "2026-11-16",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "[工作坊] 【12月22日】One-Day Young Researchers Workshop in Applied Mathematics",
         "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/12/21/mini-workshop20261222/",
         "date": "2026-12-21",
@@ -29,13 +36,6 @@
         "date": "2026-12-04",
         "date_label": "發布日期",
         "summary": ""
-      },
-      {
-        "title": "[獎助學金] 公告本系113學年度第2學期系獎學金得獎名單",
-        "url": "https://cantor.math.ntnu.edu.tw/index.php/2025/04/28/113-2_math_scholarship_list/",
-        "date": "2025-04-28",
-        "date_label": "發布日期",
-        "summary": ""
       }
     ]
   },
@@ -43,7 +43,7 @@
     "label": "數學系-系所公告",
     "announcements": [
       {
-        "title": "[課程資訊] 115-2 預排課表更新公告（1203更新）",
+        "title": "[課程資訊] 115-2 預排課表更新公告（1222更新）",
         "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/11/16/115-2-course-announcement/",
         "date": "2026-11-16",
         "date_label": "發布日期",
@@ -123,7 +123,7 @@
     "label": "數學系-課程資訊",
     "announcements": [
       {
-        "title": "[課程資訊] 115-2 預排課表更新公告（1203更新）",
+        "title": "[課程資訊] 115-2 預排課表更新公告（1222更新）",
         "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/11/16/115-2-course-announcement/",
         "date": "2026-11-16",
         "date_label": "發布日期",
@@ -3197,9 +3197,9 @@
         "summary": ""
       },
       {
-        "title": "教發中心115-1學期EMI工作坊壓軸場 王超副教授分享AI融入EMI備課的機會與挑戰",
-        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25255",
-        "date": "2026-12-21",
+        "title": "走過六屆淬鍊、匯聚30國青年 臺師大攜手雄獅立下全球旅遊人才培育里程碑",
+        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25263",
+        "date": "2026-12-22",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -3254,6 +3254,13 @@
     "label": "校友中心-最新消息",
     "announcements": [
       {
+        "title": "師資生攜手實踐史懷哲精神 中教團、小教團展現教育服務熱忱與成果",
+        "url": "https://alumni.ntnu.edu.tw/ActiveMessage/MessageView?itemid=4827&mid=8&page=0&GroupName=%E7%84%A1%E5%88%86%E9%A1%9E",
+        "date": "2026-12-15",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "AI時代新聞工作如何轉型 ETtoday副總陳嘉恩校友分享媒體應用實務",
         "url": "https://alumni.ntnu.edu.tw/ActiveMessage/MessageView?itemid=4823&mid=8&page=0&GroupName=%E7%84%A1%E5%88%86%E9%A1%9E",
         "date": "2026-12-21",
@@ -3280,19 +3287,19 @@
         "date": "2026-12-15",
         "date_label": "發布日期",
         "summary": ""
-      },
-      {
-        "title": "社工所游美貴教授榮獲臺灣社會政策學會2026年度「傑出學術貢獻獎」",
-        "url": "https://alumni.ntnu.edu.tw/ActiveMessage/MessageView?itemid=4820&mid=8&page=0&GroupName=%E7%84%A1%E5%88%86%E9%A1%9E",
-        "date": "2026-12-15",
-        "date_label": "發布日期",
-        "summary": ""
       }
     ]
   },
   "alumni_development": {
     "label": "校友中心-學校發展",
     "announcements": [
+      {
+        "title": "臺師大職涯發展雙語講座聚焦矽谷 解析文組生海外求職機會",
+        "url": "https://alumni.ntnu.edu.tw/ActiveMessage/MessageView?itemid=4828&mid=9&page=0&GroupName=%E7%84%A1%E5%88%86%E9%A1%9E",
+        "date": "2026-12-16",
+        "date_label": "發布日期",
+        "summary": ""
+      },
       {
         "title": "防詐不只用說的！大傳所攜手金融、電信產業 以桌遊與影音打造全民防詐新模式",
         "url": "https://alumni.ntnu.edu.tw/ActiveMessage/MessageView?itemid=4813&mid=9&page=0&GroupName=%E7%84%A1%E5%88%86%E9%A1%9E",
@@ -3318,13 +3325,6 @@
         "title": "臺師大特教系專業參與原創繪本《追風的男孩與搗蛋鬼》 推動學習多樣性與共融閱讀走進校園",
         "url": "https://alumni.ntnu.edu.tw/ActiveMessage/MessageView?itemid=4806&mid=9&page=0&GroupName=%E7%84%A1%E5%88%86%E9%A1%9E",
         "date": "2026-12-09",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "走進臺灣科技產業 臺師大國際處攜手企業助國際學生探索留臺職涯",
-        "url": "https://alumni.ntnu.edu.tw/ActiveMessage/MessageView?itemid=4800&mid=9&page=0&GroupName=%E7%84%A1%E5%88%86%E9%A1%9E",
-        "date": "2026-12-03",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -5575,6 +5575,13 @@
     "label": "公民教育與活動領導學系-所有消息",
     "announcements": [
       {
+        "title": "公領大家庭・期末溫馨聚餐",
+        "url": "https://cve.ntnu.edu.tw/cve/include/index.php?Page=A-2&Cate01=活動花絮&news02=6204027726b29e4af59500",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "新竹實中公民教師短期代理缺",
         "url": "https://cve.ntnu.edu.tw/cve/include/index.php?Page=A-2&Cate01=徵聘訊息&news02=19166325046b28d46a6aceb",
         "date": "2026-12-21",
@@ -5599,13 +5606,6 @@
         "title": "【活動花絮｜公領跑起來，跑起來就對了！】",
         "url": "https://cve.ntnu.edu.tw/cve/include/index.php?Page=A-2&Cate01=活動花絮&news02=1231177186b21ffe91a407",
         "date": "2026-12-16",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "【公領系友榮耀｜恭賀謝宜蓉博士榮任亞洲體驗教育學會第八屆理事長】",
-        "url": "https://cve.ntnu.edu.tw/cve/include/index.php?Page=A-2&Cate01=榮譽榜&news02=12631161446b20b08c58c8a",
-        "date": "2026-12-15",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -9841,6 +9841,13 @@
     "label": "翻譯研究所-最新消息",
     "announcements": [
       {
+        "title": "賀！本所博士生榮獲中研院 116 年亞太區域研究專題中心博碩士生獎助錄取",
+        "url": "https://www.giti.ntnu.edu.tw/index.php/2026/12/22/congrats_1222/",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "【徵聘】台師大翻譯研究所專任教師",
         "url": "https://www.giti.ntnu.edu.tw/index.php/2026/12/14/giti_recruitment_20261214/",
         "date": "2026-12-14",
@@ -9867,19 +9874,19 @@
         "date": "2026-11-05",
         "date_label": "發布日期",
         "summary": ""
-      },
-      {
-        "title": "【重要公告】115-1碩士學位考-論文研究計畫書通過名單",
-        "url": "https://www.giti.ntnu.edu.tw/index.php/2026/10/30/1151proposal/",
-        "date": "2026-10-30",
-        "date_label": "發布日期",
-        "summary": ""
       }
     ]
   },
   "giti_dept": {
     "label": "翻譯研究所-系所公告",
     "announcements": [
+      {
+        "title": "賀！本所博士生榮獲中研院 116 年亞太區域研究專題中心博碩士生獎助錄取",
+        "url": "https://www.giti.ntnu.edu.tw/index.php/2026/12/22/congrats_1222/",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
       {
         "title": "【徵聘】台師大翻譯研究所專任教師",
         "url": "https://www.giti.ntnu.edu.tw/index.php/2026/12/14/giti_recruitment_20261214/",
@@ -9905,13 +9912,6 @@
         "title": "文學院辦理116學年度院級學生赴海外姊妹校交換研習甄選公告",
         "url": "https://www.giti.ntnu.edu.tw/index.php/2026/11/17/116_exchange/",
         "date": "2026-11-17",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "本所推廣班-[6小時1日進階工作坊] 進階 逐步口譯演練班",
-        "url": "https://www.giti.ntnu.edu.tw/index.php/2026/11/05/ec_20261105/",
-        "date": "2026-11-05",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -12063,6 +12063,13 @@
     "label": "車輛與能源工程研究所暨學士學位學程-最新消息",
     "announcements": [
       {
+        "title": "2027年度「台灣Panasonic獎學金」申請公告",
+        "url": "https://en.vee.ntnu.edu.tw/index.php/zh/2026/12/22/1151222/",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "115學年度第1學期台灣博世舒適科技空調設備販賣股份有限公司獎學金申請受理至115年12月24日(四)下午5時前截止，逾期不候。",
         "url": "https://en.vee.ntnu.edu.tw/index.php/zh/2026/12/10/1151210/",
         "date": "2026-12-10",
@@ -12086,13 +12093,6 @@
       {
         "title": "National Taiwan Normal University Undergraduate Program of Vehicle and Energy Engineering Full-Time Faculty Position Opening",
         "url": "https://en.vee.ntnu.edu.tw/index.php/zh/2026/10/13/101302/",
-        "date": "2026-10-13",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "國立臺灣師範大學車輛與能源工程研究所專任(案)教師徵聘公告",
-        "url": "https://en.vee.ntnu.edu.tw/index.php/zh/2026/10/13/101301/",
         "date": "2026-10-13",
         "date_label": "發布日期",
         "summary": ""
@@ -16291,6 +16291,13 @@
     "label": "華語文教學系-最新消息",
     "announcements": [
       {
+        "title": "【榮譽事蹟】恭賀本系籃玉如特聘教授榮獲2026年亞太電腦教育學會（APSCE）傑出研究者獎",
+        "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/12/22/1151222/",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "【徵才訊息】臺師大華語文與科技研究中心徵求華語讀本文字編輯人員，歡迎踴躍應徵！",
         "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/12/21/1151221-2/",
         "date": "2026-12-21",
@@ -16315,13 +16322,6 @@
         "title": "【學術論壇】12/10 言外之智：AI 時代的語言與思辨論壇，歡迎踴躍報名！",
         "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/11/26/1151210-speech/",
         "date": "2026-11-26",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "【優華語計畫學伴招募】美國馬里蘭大學學生來臺交流活動學伴招募",
-        "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/11/17/1151117/",
-        "date": "2026-11-17",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -16531,6 +16531,13 @@
     "label": "華語文教學系-榮譽事項",
     "announcements": [
       {
+        "title": "【榮譽事蹟】恭賀本系籃玉如特聘教授榮獲2026年亞太電腦教育學會（APSCE）傑出研究者獎",
+        "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/12/22/1151222/",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "【榮譽事蹟】恭賀洪嘉馡教授榮獲本校115年度特聘教授",
         "url": "https://www.tcsl.ntnu.edu.tw/index.php/2026/10/16/%e3%80%90%e6%a6%ae%e8%ad%bd%e4%ba%8b%e8%b9%9f%e3%80%91%e6%81%ad%e8%b3%80%e6%b4%aa%e5%98%89%e9%a6%a1%e6%95%99%e6%8e%88%e6%a6%ae%e7%8d%b2%e6%9c%ac%e6%a0%a1115%e5%b9%b4%e5%ba%a6%e7%89%b9%e8%81%98/",
         "date": "2026-10-16",
@@ -16555,13 +16562,6 @@
         "title": "【公告】國際華語與文化組114學年度中文作文比賽得獎名單",
         "url": "https://www.tcsl.ntnu.edu.tw/index.php/2025/11/20/1141120-1/",
         "date": "2025-11-20",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "賀 ! 本系洪嘉馡教授榮獲本校114年度「教學優良獎」",
-        "url": "https://www.tcsl.ntnu.edu.tw/index.php/2025/08/21/114teachingawards/",
-        "date": "2025-08-21",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -19809,6 +19809,13 @@
     "label": "研究發展處-最新公告",
     "announcements": [
       {
+        "title": "【轉知】社團法人台灣智慧自動化與機器人協會辦理2027「第十六屆全國大專院校AI智動化設備創作獎」，敬請踴躍報名參加。",
+        "url": "https://www.acad.ntnu.edu.tw/zh_tw/ord/1news/1101/-%E8%BD%89%E7%9F%A5-%E7%A4%BE%E5%9C%98%E6%B3%95%E4%BA%BA%E5%8F%B0%E7%81%A3%E6%99%BA%E6%85%A7%E8%87%AA%E5%8B%95%E5%8C%96%E8%88%87%E6%A9%9F%E5%99%A8%E4%BA%BA%E5%8D%94%E6%9C%83%E8%BE%A6%E7%90%862027-%E7%AC%AC%E5%8D%81%E5%85%AD%E5%B1%86%E5%85%A8%E5%9C%8B%E5%A4%A7%E5%B0%88%E9%99%A2%E6%A0%A1AI%E6%99%BA%E5%8B%95%E5%8C%96%E8%A8%AD%E5%82%99%E5%89%B5%E4%BD%9C%E7%8D%8E-%E6%95%AC%E8%AB%8B%E8%B8%B4%E8%BA%8D%E5%A0%B1%E5%90%8D%E5%8F%83%E5%8A%A0-12415279",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "【發明展】台灣發明協會公告2027年度國際發明展盛會參展日期，敬請踴躍報名參加。",
         "url": "https://www.acad.ntnu.edu.tw/zh_tw/ord/1news/1101/-%E7%99%BC%E6%98%8E%E5%B1%95-%E5%8F%B0%E7%81%A3%E7%99%BC%E6%98%8E%E5%8D%94%E6%9C%83%E5%85%AC%E5%91%8A2027%E5%B9%B4%E5%BA%A6%E5%9C%8B%E9%9A%9B%E7%99%BC%E6%98%8E%E5%B1%95%E7%9B%9B%E6%9C%83%E5%8F%83%E5%B1%95%E6%97%A5%E6%9C%9F-%E6%95%AC%E8%AB%8B%E8%B8%B4%E8%BA%8D%E5%A0%B1%E5%90%8D%E5%8F%83%E5%8A%A0-41967715",
         "date": "2026-12-21",
@@ -19818,13 +19825,6 @@
       {
         "title": "【發明展】中華創新發明學會辦理「2027第二十六屆馬來西亞MTE國際發明展」，敬請踴躍報名參加。",
         "url": "https://www.acad.ntnu.edu.tw/zh_tw/ord/1news/1101/-%E7%99%BC%E6%98%8E%E5%B1%95-%E4%B8%AD%E8%8F%AF%E5%89%B5%E6%96%B0%E7%99%BC%E6%98%8E%E5%AD%B8%E6%9C%83%E8%BE%A6%E7%90%86-2027%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%86%E9%A6%AC%E4%BE%86%E8%A5%BF%E4%BA%9EMTE%E5%9C%8B%E9%9A%9B%E7%99%BC%E6%98%8E%E5%B1%95-%E6%95%AC%E8%AB%8B%E8%B8%B4%E8%BA%8D%E5%A0%B1%E5%90%8D%E5%8F%83%E5%8A%A0-89118084",
-        "date": "2026-12-18",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "【恭賀】本校楊鎮華講座教授、劉子鍵講座教授榮頒115年度「國家科學及技術委員會傑出特約研究員」",
-        "url": "https://www.acad.ntnu.edu.tw/zh_tw/ord/1news/1101/-%E6%81%AD%E8%B3%80-%E6%9C%AC%E6%A0%A1%E6%A5%8A%E9%8E%AE%E8%8F%AF%E8%AC%9B%E5%BA%A7%E6%95%99%E6%8E%88-%E5%8A%89%E5%AD%90%E9%8D%B5%E8%AC%9B%E5%BA%A7%E6%95%99%E6%8E%88%E6%A6%AE%E9%A0%92115%E5%B9%B4%E5%BA%A6-%E5%9C%8B%E5%AE%B6%E7%A7%91%E5%AD%B8%E5%8F%8A%E6%8A%80%E8%A1%93%E5%A7%94%E5%93%A1%E6%9C%83%E5%82%91%E5%87%BA%E7%89%B9%E7%B4%84%E7%A0%94%E7%A9%B6%E5%93%A1-89552598",
         "date": "2026-12-18",
         "date_label": "發布日期",
         "summary": ""
@@ -20148,6 +20148,13 @@
     "label": "產學合作組-最新公告",
     "announcements": [
       {
+        "title": "【轉知】社團法人台灣智慧自動化與機器人協會辦理2027「第十六屆全國大專院校AI智動化設備創作獎」，敬請踴躍報名參加。",
+        "url": "https://www.acad.ntnu.edu.tw/zh_tw/dril/4downs1/dnews1/-%E8%BD%89%E7%9F%A5-%E7%A4%BE%E5%9C%98%E6%B3%95%E4%BA%BA%E5%8F%B0%E7%81%A3%E6%99%BA%E6%85%A7%E8%87%AA%E5%8B%95%E5%8C%96%E8%88%87%E6%A9%9F%E5%99%A8%E4%BA%BA%E5%8D%94%E6%9C%83%E8%BE%A6%E7%90%862027-%E7%AC%AC%E5%8D%81%E5%85%AD%E5%B1%86%E5%85%A8%E5%9C%8B%E5%A4%A7%E5%B0%88%E9%99%A2%E6%A0%A1AI%E6%99%BA%E5%8B%95%E5%8C%96%E8%A8%AD%E5%82%99%E5%89%B5%E4%BD%9C%E7%8D%8E-%E6%95%AC%E8%AB%8B%E8%B8%B4%E8%BA%8D%E5%A0%B1%E5%90%8D%E5%8F%83%E5%8A%A0-12415279",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "【發明展】台灣發明協會公告2027年度國際發明展盛會參展日期，敬請踴躍報名參加。",
         "url": "https://www.acad.ntnu.edu.tw/zh_tw/dril/4downs1/dnews1/-%E7%99%BC%E6%98%8E%E5%B1%95-%E5%8F%B0%E7%81%A3%E7%99%BC%E6%98%8E%E5%8D%94%E6%9C%83%E5%85%AC%E5%91%8A2027%E5%B9%B4%E5%BA%A6%E5%9C%8B%E9%9A%9B%E7%99%BC%E6%98%8E%E5%B1%95%E7%9B%9B%E6%9C%83%E5%8F%83%E5%B1%95%E6%97%A5%E6%9C%9F-%E6%95%AC%E8%AB%8B%E8%B8%B4%E8%BA%8D%E5%A0%B1%E5%90%8D%E5%8F%83%E5%8A%A0-41967715",
         "date": "2026-12-21",
@@ -20174,19 +20181,19 @@
         "date": "2026-12-15",
         "date_label": "發布日期",
         "summary": ""
-      },
-      {
-        "title": "【轉知】財團法人中鼎教育基金會辦理「2027第七屆永續生活實驗室獎 Living Lab Project Awards」，敬請踴躍報名參加。",
-        "url": "https://www.acad.ntnu.edu.tw/zh_tw/dril/4downs1/dnews1/-%E8%BD%89%E7%9F%A5-%E8%B2%A1%E5%9C%98%E6%B3%95%E4%BA%BA%E4%B8%AD%E9%BC%8E%E6%95%99%E8%82%B2%E5%9F%BA%E9%87%91%E6%9C%83%E8%BE%A6%E7%90%86-2027%E7%AC%AC%E4%B8%83%E5%B1%86%E6%B0%B8%E7%BA%8C%E7%94%9F%E6%B4%BB%E5%AF%A6%E9%A9%97%E5%AE%A4%E7%8D%8E-Living-Lab-Project-Awards-%E6%95%AC%E8%AB%8B%E8%B8%B4%E8%BA%8D%E5%A0%B1%E5%90%8D%E5%8F%83%E5%8A%A0-1343408",
-        "date": "2026-12-09",
-        "date_label": "發布日期",
-        "summary": ""
       }
     ]
   },
   "acad_instrument_latest": {
     "label": "貴重儀器中心-最新公告",
     "announcements": [
+      {
+        "title": "【轉知】社團法人台灣智慧自動化與機器人協會辦理2027「第十六屆全國大專院校AI智動化設備創作獎」，敬請踴躍報名參加。",
+        "url": "https://www.acad.ntnu.edu.tw/zh_tw/ord/1news/1102/-%E8%BD%89%E7%9F%A5-%E7%A4%BE%E5%9C%98%E6%B3%95%E4%BA%BA%E5%8F%B0%E7%81%A3%E6%99%BA%E6%85%A7%E8%87%AA%E5%8B%95%E5%8C%96%E8%88%87%E6%A9%9F%E5%99%A8%E4%BA%BA%E5%8D%94%E6%9C%83%E8%BE%A6%E7%90%862027-%E7%AC%AC%E5%8D%81%E5%85%AD%E5%B1%86%E5%85%A8%E5%9C%8B%E5%A4%A7%E5%B0%88%E9%99%A2%E6%A0%A1AI%E6%99%BA%E5%8B%95%E5%8C%96%E8%A8%AD%E5%82%99%E5%89%B5%E4%BD%9C%E7%8D%8E-%E6%95%AC%E8%AB%8B%E8%B8%B4%E8%BA%8D%E5%A0%B1%E5%90%8D%E5%8F%83%E5%8A%A0-12415279",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
       {
         "title": "【發明展】台灣發明協會公告2027年度國際發明展盛會參展日期，敬請踴躍報名參加。",
         "url": "https://www.acad.ntnu.edu.tw/zh_tw/ord/1news/1102/-%E7%99%BC%E6%98%8E%E5%B1%95-%E5%8F%B0%E7%81%A3%E7%99%BC%E6%98%8E%E5%8D%94%E6%9C%83%E5%85%AC%E5%91%8A2027%E5%B9%B4%E5%BA%A6%E5%9C%8B%E9%9A%9B%E7%99%BC%E6%98%8E%E5%B1%95%E7%9B%9B%E6%9C%83%E5%8F%83%E5%B1%95%E6%97%A5%E6%9C%9F-%E6%95%AC%E8%AB%8B%E8%B8%B4%E8%BA%8D%E5%A0%B1%E5%90%8D%E5%8F%83%E5%8A%A0-41967715",
@@ -20197,13 +20204,6 @@
       {
         "title": "【發明展】中華創新發明學會辦理「2027第二十六屆馬來西亞MTE國際發明展」，敬請踴躍報名參加。",
         "url": "https://www.acad.ntnu.edu.tw/zh_tw/ord/1news/1102/-%E7%99%BC%E6%98%8E%E5%B1%95-%E4%B8%AD%E8%8F%AF%E5%89%B5%E6%96%B0%E7%99%BC%E6%98%8E%E5%AD%B8%E6%9C%83%E8%BE%A6%E7%90%86-2027%E7%AC%AC%E4%BA%8C%E5%8D%81%E5%85%AD%E5%B1%86%E9%A6%AC%E4%BE%86%E8%A5%BF%E4%BA%9EMTE%E5%9C%8B%E9%9A%9B%E7%99%BC%E6%98%8E%E5%B1%95-%E6%95%AC%E8%AB%8B%E8%B8%B4%E8%BA%8D%E5%A0%B1%E5%90%8D%E5%8F%83%E5%8A%A0-89118084",
-        "date": "2026-12-18",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "【恭賀】本校楊鎮華講座教授、劉子鍵講座教授榮頒115年度「國家科學及技術委員會傑出特約研究員」",
-        "url": "https://www.acad.ntnu.edu.tw/zh_tw/ord/1news/1102/-%E6%81%AD%E8%B3%80-%E6%9C%AC%E6%A0%A1%E6%A5%8A%E9%8E%AE%E8%8F%AF%E8%AC%9B%E5%BA%A7%E6%95%99%E6%8E%88-%E5%8A%89%E5%AD%90%E9%8D%B5%E8%AC%9B%E5%BA%A7%E6%95%99%E6%8E%88%E6%A6%AE%E9%A0%92115%E5%B9%B4%E5%BA%A6-%E5%9C%8B%E5%AE%B6%E7%A7%91%E5%AD%B8%E5%8F%8A%E6%8A%80%E8%A1%93%E5%A7%94%E5%93%A1%E6%9C%83%E5%82%91%E5%87%BA%E7%89%B9%E7%B4%84%E7%A0%94%E7%A9%B6%E5%93%A1-89552598",
         "date": "2026-12-18",
         "date_label": "發布日期",
         "summary": ""
@@ -25525,6 +25525,13 @@
     "label": "數學教育中心-教師培訓",
     "announcements": [
       {
+        "title": "【開放報名】116/2/2(二) 115年素養教學祕笈推廣工作坊 – 國小組〔求面積發展創造力〕",
+        "url": "https://www.ime.ntnu.edu.tw/index.php/2026/12/22/2026-12-22-1/",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "【開放報名】116/1/25(一)14:00 115年素養教學祕笈推廣工作坊 – 國中組〔教師與AI協作：函數概念與線型圖形〕",
         "url": "https://www.ime.ntnu.edu.tw/index.php/2026/12/21/2026-12-21-5/",
         "date": "2026-12-21",
@@ -25548,13 +25555,6 @@
       {
         "title": "【開放報名】116/2/1(一) 115年素養教學祕笈推廣工作坊 – 國中組〔系統性思維促進比的概念與素養〕",
         "url": "https://www.ime.ntnu.edu.tw/index.php/2026/12/21/2026-12-21-2/",
-        "date": "2026-12-21",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "【開放報名】116/1/28(四) 115年素養教學祕笈推廣工作坊 – 國中組〔在筆記本與階梯中，看見平行線截比例線段〕",
-        "url": "https://www.ime.ntnu.edu.tw/index.php/2026/12/21/2026-12-21/",
         "date": "2026-12-21",
         "date_label": "發布日期",
         "summary": ""
@@ -27110,6 +27110,13 @@
     "label": "教育部國家華語測驗推動工作委員會-公告",
     "announcements": [
       {
+        "title": "系統維護公告",
+        "url": "https://tocfl.edu.tw/tocfl/index.php/news/activity/content/3/296",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "2026年11月15日華測口語測驗、寫作測驗成績公告日改為12月15日",
         "url": "https://tocfl.edu.tw/tocfl/index.php/news/activity/content/3/294",
         "date": "2026-12-14",
@@ -27134,13 +27141,6 @@
         "title": "2027年正式考試報名時間調整公告",
         "url": "https://tocfl.edu.tw/tocfl/index.php/news/activity/content/3/288",
         "date": "2026-11-27",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "2026日本東京華語文能力測驗就業博覽會",
-        "url": "https://tocfl.edu.tw/tocfl/index.php/news/activity/content/3/284",
-        "date": "2026-09-15",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -27442,6 +27442,27 @@
     "label": "附屬高級中學-重要公告",
     "announcements": [
       {
+        "title": "【地科奧林匹亞】2027年第20屆國際地球科學奧林匹亞競賽全國初選活動校內報名截止日--1月3日",
+        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU9UQXlNVEk1TURjPTRBVE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTEyNTIxODAyNTk2MjI2MVRDaW50ZWx5",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
+        "title": "【第60屆北市科展】臺北市教育局學校科學展覽作品屬人類研究作品檢核作業相關訊息",
+        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU9UQTFNVE0yTnpjPTBBVE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTEyNTIxODAyNTk2MjI2MVRDaW50ZWx5",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
+        "title": "【物理奧林匹亞】公告2027年物理奧林匹亞複選報名成功名單",
+        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU56VTRORFU0T1RrPXpBVE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTEyNTIxODAyNTk2MjI2MVRDaW50ZWx5",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "高一(雙數普通班)自主學習+微課程 選課日期暨說明",
         "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU5EWXhOemd3T0RnPTFRRE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTEyNTIxODAyNTk2MjI2MVRDaW50ZWx5",
         "date": "2026-12-21",
@@ -27454,33 +27475,19 @@
         "date": "2026-12-21",
         "date_label": "發布日期",
         "summary": ""
-      },
-      {
-        "title": "日本臺灣交流協會臺北事務所「第110屆 （2027年度）臺灣高中生赴日留學計畫」",
-        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU5EQTJOemN3TURFPXdNRE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTEyNTIxODAyNTk2MjI2MVRDaW50ZWx5",
-        "date": "2026-12-21",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "轉知內政部國土管理署來函，有關校外租屋學生申請租金補貼相關資訊",
-        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU5EazBNREkxTXpjPTJJRE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTEyNTIxODAyNTk2MjI2MVRDaW50ZWx5",
-        "date": "2026-12-21",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "【亞太數奧研習營】公告2027年亞太數學奧林匹亞研習營（APMOC）校內報名事宜",
-        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU16UTVNamN5TVRNPTNjRE4za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTEyNTIxODAyNTk2MjI2MVRDaW50ZWx5",
-        "date": "2026-12-17",
-        "date_label": "發布日期",
-        "summary": ""
       }
     ]
   },
   "hsnu_training": {
     "label": "附屬高級中學-研習資訊",
     "announcements": [
+      {
+        "title": "國立臺灣師範大學科學教育中心辦理「115學年度中小學科學教育專案【花蓮】推廣研習工作坊」",
+        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU1USTVNalExTnpNPTRrRE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5NTQ3NzYxODk2MjI2MVRDaW50ZWx5",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
       {
         "title": "檢送轉型正義教育多元推動專案辦公室辦理「轉型正義教育國際論壇在臺灣」活動",
         "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU16UTJPVFE1TmpBPXhJek0za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5NTQ3NzYxODk2MjI2MVRDaW50ZWx5",
@@ -27508,13 +27515,6 @@
         "date": "2026-12-11",
         "date_label": "發布日期",
         "summary": ""
-      },
-      {
-        "title": "致理學校財團法人致理科技大學商貿外語學院與宏碁電腦共同辦理「AI Cube 校園實戰營」教師研習活動",
-        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU56QTRNRFUyTnpZPTBjVE8ya3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5NTQ3NzYxODk2MjI2MVRDaW50ZWx5",
-        "date": "2026-12-11",
-        "date_label": "發布日期",
-        "summary": ""
       }
     ]
   },
@@ -27536,23 +27536,23 @@
         "summary": ""
       },
       {
+        "title": "國立臺灣師範大學科學教育中心辦理「115學年度中小學科學教育專案【花蓮】推廣研習工作坊」",
+        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU1USTVNalExTnpNPTRrRE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5ODEzMzE2Mzk2MjI2MVRDaW50ZWx5",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
+        "title": "檢送中國科技大學數位多媒體設計系辦理「《AI音樂科技共創》研習營」活動資訊",
+        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU9USXlOalExTmpJPTNrRE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5ODEzMzE2Mzk2MjI2MVRDaW50ZWx5",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "轉知「行政院與所屬中央及地方各機關聘僱人員給假辦法」第3條、第9條，業經行政院於115年12月9日以院授人培字第11530308121號令修正發布一案，請查照。",
         "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU5qZzNNVGd3TVRVPXlJRE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5ODEzMzE2Mzk2MjI2MVRDaW50ZWx5",
         "date": "2026-12-21",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "行政院於115年12月1日上午9時至12月31日下午5時舉行「115年性平觀察家養成挑戰有獎徵答」競賽活動，本校教職員工生及家長請踴躍參加。",
-        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU16YzBPVFUyT0RNPXlJRE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5ODEzMzE2Mzk2MjI2MVRDaW50ZWx5",
-        "date": "2026-12-21",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "實踐大學與臺南藝術大學合辦「雙眼視差」CDIO成果發表",
-        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU56ZzNPRFU0TXpVPXpVVE4za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5ODEzMzE2Mzk2MjI2MVRDaW50ZWx5",
-        "date": "2026-12-18",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -27561,6 +27561,27 @@
   "hsnu_students": {
     "label": "附屬高級中學-學生",
     "announcements": [
+      {
+        "title": "【地科奧林匹亞】2027年第20屆國際地球科學奧林匹亞競賽全國初選活動校內報名截止日--1月3日",
+        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU9UQXlNVEk1TURjPTRBVE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5OTY1NDU3Njk2MjI2MVRDaW50ZWx5",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
+        "title": "【第60屆北市科展】臺北市教育局學校科學展覽作品屬人類研究作品檢核作業相關訊息",
+        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU9UQTFNVE0yTnpjPTBBVE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5OTY1NDU3Njk2MjI2MVRDaW50ZWx5",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
+        "title": "【物理奧林匹亞】公告2027年物理奧林匹亞複選報名成功名單",
+        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU56VTRORFU0T1RrPXpBVE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5OTY1NDU3Njk2MjI2MVRDaW50ZWx5",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
       {
         "title": "高一(雙數普通班)自主學習+微課程 選課日期暨說明",
         "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU5EWXhOemd3T0RnPTFRRE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5OTY1NDU3Njk2MjI2MVRDaW50ZWx5",
@@ -27572,27 +27593,6 @@
         "title": "【國際科展】公告本校參加「2027年臺灣國際科學展覽會」通過初審名冊、複審注意事項及日程表",
         "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU56VTBNRE0wT0RBPTJNRE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5OTY1NDU3Njk2MjI2MVRDaW50ZWx5",
         "date": "2026-12-21",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "日本臺灣交流協會臺北事務所「第110屆 （2027年度）臺灣高中生赴日留學計畫」",
-        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU5EQTJOemN3TURFPXdNRE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5OTY1NDU3Njk2MjI2MVRDaW50ZWx5",
-        "date": "2026-12-21",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "轉知內政部國土管理署來函，有關校外租屋學生申請租金補貼相關資訊",
-        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU5EazBNREkxTXpjPTJJRE8za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5OTY1NDU3Njk2MjI2MVRDaW50ZWx5",
-        "date": "2026-12-21",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "115學年度第一學期_高一、二期末考_考試日程表",
-        "url": "https://www.hs.ntnu.edu.tw/content?a=T0RESU5qQTROelUwTkRVPTVZRE4za3pOeDRrVGludGVseQ%3D%3D&c=T0RESU1EVTNOakl5TXpjPXdBek55SWpOeElrVGludGVseQ%3D%3D&cat=T0RESTk5OTY1NDU3Njk2MjI2MVRDaW50ZWx5",
-        "date": "2026-12-17",
         "date_label": "發布日期",
         "summary": ""
       }
