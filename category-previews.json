@@ -3,6 +3,20 @@
     "label": "數學系-最新消息",
     "announcements": [
       {
+        "title": "[課程資訊] 本校115學年度第1學期期末課程意見調查",
+        "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/12/22/course-evaluation-survey-28/",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
+        "title": "[課程資訊] 115學年度第2學期日間學制選課日程表",
+        "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/12/22/schedule-of-course-selection-13/",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "[獎助學金] 學士班新生入學成績優異獎學金，116-1起適用",
         "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/12/22/enrolled_scholar_116-1/",
         "date": "2026-12-22",
@@ -22,26 +36,26 @@
         "date": "2026-12-21",
         "date_label": "發布日期",
         "summary": ""
-      },
-      {
-        "title": "[師培資訊] 【116 年教師資格考試】暫准報考意願調查暨學分預審",
-        "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/12/14/116-teacher-cert-temp-reg/",
-        "date": "2026-12-14",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "[獎助學金] 公告本系115學年度第1學期系獎學金得獎名單",
-        "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/12/10/115-1_math_scholarship_list/",
-        "date": "2026-12-10",
-        "date_label": "發布日期",
-        "summary": ""
       }
     ]
   },
   "math_announcement": {
     "label": "數學系-系所公告",
     "announcements": [
+      {
+        "title": "[課程資訊] 本校115學年度第1學期期末課程意見調查",
+        "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/12/22/course-evaluation-survey-28/",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
+        "title": "[課程資訊] 115學年度第2學期日間學制選課日程表",
+        "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/12/22/schedule-of-course-selection-13/",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
       {
         "title": "[課程資訊] 本校115學年度第1學期成績收登時間",
         "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/12/22/grades/",
@@ -60,20 +74,6 @@
         "title": "[招生訊息] 116學年度碩士班甄試入學錄取名單",
         "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/11/19/116mr_admission/",
         "date": "2026-11-19",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "[課程資訊] 115-2 預排課表更新公告（1222更新）",
-        "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/11/16/115-2-course-announcement/",
-        "date": "2026-11-16",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "[招生訊息] 116學年度數學系 特殊選才複試名單公告",
-        "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/10/30/116super/",
-        "date": "2026-10-30",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -123,6 +123,20 @@
     "label": "數學系-課程資訊",
     "announcements": [
       {
+        "title": "[課程資訊] 本校115學年度第1學期期末課程意見調查",
+        "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/12/22/course-evaluation-survey-28/",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
+        "title": "[課程資訊] 115學年度第2學期日間學制選課日程表",
+        "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/12/22/schedule-of-course-selection-13/",
+        "date": "2026-12-22",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "[課程資訊] 本校115學年度第1學期成績收登時間",
         "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/12/22/grades/",
         "date": "2026-12-22",
@@ -140,20 +154,6 @@
         "title": "[課程資訊] 本校115學年度第1學期期中課程意見調查",
         "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/10/27/course-evaluation-survey-27/",
         "date": "2026-10-27",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "[課程資訊] 115-1停修辦理日期：115年10月19日(一)至115年11月27日(五)",
-        "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/10/22/withdraw-16/",
-        "date": "2026-10-22",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "[課程資訊] 【教務處公告】免學分費！跨校修讀「北區 AI 資源中心」共享優質AI課程",
-        "url": "https://cantor.math.ntnu.edu.tw/index.php/2026/09/10/ai/",
-        "date": "2026-09-10",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -3216,6 +3216,14 @@
     "label": "公共事務中心-活動預告",
     "announcements": [
       {
+        "title": "2027寒假溫水游泳班｜招生中",
+        "url": "https://pr.ntnu.edu.tw/chirpy/ntnu_event.php?event=10968",
+        "date": "2026-12-22",
+        "date_label": "新增日期",
+        "summary": "活動時間：2026-12-22 ~ 2027-12-31 23:55 / 地點：國立臺灣師範大學和平校區Ⅰ游泳館",
+        "show_summary": true
+      },
+      {
         "title": "熱烈報名中！！「115學年度第2學期高中生進階課程」",
         "url": "https://pr.ntnu.edu.tw/chirpy/ntnu_event.php?event=10967",
         "date": "2026-12-22",
@@ -3245,14 +3253,6 @@
         "date": "2026-12-21",
         "date_label": "新增日期",
         "summary": "活動時間：2026-12-28 19:30 ~ 2027-01-08 21:30 / 地點：台北市中山堂中正廳",
-        "show_summary": true
-      },
-      {
-        "title": "教育部iGER 2.0通識課程補助徵件（1/16截止）",
-        "url": "https://pr.ntnu.edu.tw/chirpy/ntnu_event.php?event=10963",
-        "date": "2026-12-21",
-        "date_label": "新增日期",
-        "summary": "活動時間：2026-12-21 ~ 2027-01-16 23:59 / 地點：線上收件，以電子郵件寄送",
         "show_summary": true
       }
     ]
