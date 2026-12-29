@@ -36,6 +36,9 @@ def fetch_html_announcements(url, category_name, scraper_config):
         article_selector = scraper_config.get("article", "#blog-entries article")
         articles = soup.select(article_selector)
         if not articles:
+            empty = empty_html(soup, scraper_config)
+            if empty.status == "expected_empty":
+                return empty
             page_title = normalize_whitespace(
                 soup.title.get_text(" ", strip=True) if soup.title else "(no title)"
             )
@@ -48,6 +51,7 @@ def fetch_html_announcements(url, category_name, scraper_config):
                 f"url={final_url}，title={page_title!r}，"
                 f"content-type={content_type!r}，html-length={len(response.text)}"
             )
+            return empty
         pinned_selector = scraper_config.get("pinned")
         include_summary = scraper_config.get("include_summary", False)
         date_label = scraper_config.get("date_label", "發布日期")
