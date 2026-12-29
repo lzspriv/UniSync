@@ -1,3 +1,4 @@
+import json
 import sys
 from pathlib import Path
 from unittest.mock import Mock, patch
@@ -8,6 +9,7 @@ from requests import exceptions as http
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from scraper import fetch_university_announcements
+from preview_writer import write_category_previews
 from source_health import check_source, report_health, update_health
 from scripts.refresh_category_previews import refresh_previews
 
@@ -76,18 +78,45 @@ def test_manual_refresh_preserves_allowed_empty_when_http_fails():
     assert results[0][1] == "http_error"
 
 
-def test_sync_preserves_old_preview_on_allowed_empty_failure():
+@pytest.mark.parametrize(("data", "status"), [
+    ({"highlights": []}, "expected_empty"),
+    ({}, "parse_error"),
+    ({"highlights": [{}]}, "parse_error"),
+])
+def test_only_an_explicit_empty_oia_list_is_healthy(data, status):
+    payload = {"props": {"pageProps": {"pageData": {"pta16Data": data}}}}
+    html = f'<script id="__NEXT_DATA__">{json.dumps(payload)}</script>'
+    with patch("scrapers.oia_next_data.create_request_session") as session:
+        session.return_value.get.return_value = Mock(status_code=200, text=html)
+        result = check_source(
+            {**META, "selectors": {"parser": "oia_next_data"}}, "測試", fetch_university_announcements
+        )
+    assert result.status == status
+
+
+def test_sync_preserves_old_preview_on_allowed_empty_failure(tmp_path, monkeypatch):
     import main
 
+    preview = tmp_path / "previews.json"
+    health = tmp_path / "source-health.json"
+    summary = tmp_path / "summary.md"
+    monkeypatch.setenv("GITHUB_STEP_SUMMARY", str(summary))
+    previous = [{"title": "Latest known announcement"}]
+    preview.write_text(json.dumps({"news": {"announcements": previous}}), encoding="utf-8")
     with (patch.object(main, "create_supabase_client"),
           patch.object(main, "load_category_config", return_value=(
               {"news": META["url"]}, {"news": "測試"}, {"news": META})),
           patch("scrapers.html_cards.create_request_session") as session,
-          patch.object(main, "update_health"),
-          patch.object(main, "report_health"),
-          patch.object(main, "write_category_previews") as write,
+          patch.object(main, "update_health", lambda results: update_health(results, health)),
+          patch.object(main, "write_category_previews",
+                       lambda *args, **kwargs: write_category_previews(*args, output_path=preview, **kwargs)),
           patch.object(main, "notify_announcement_once") as send):
         session.return_value.get.return_value = Mock(status_code=404)
         main.run_sync()
-        assert not write.call_args.kwargs["allow_empty_category_ids"]
+        assert json.loads(preview.read_text(encoding="utf-8"))["news"]["announcements"] == previous
+        state = json.loads(health.read_text(encoding="utf-8"))["news"]
+        assert state["status"] == "http_error" and state["last_success"] is None
+        report = summary.read_text(encoding="utf-8")
+        assert "HTTP 404" in report and "沿用舊預覽：1" in report
+        assert "擷取與合併" in report and "0 次推播嘗試" in report
         send.assert_not_called()
