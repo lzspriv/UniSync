@@ -3190,9 +3190,23 @@
     "label": "公共事務中心-師大新聞",
     "announcements": [
       {
+        "title": "GF-EMBA校友會理事長王冬富捐贈百萬元 支持師大管理學院發展與國際人才培育",
+        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25253",
+        "date": "2026-12-29",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "臺師大AI教學指引 助師生守住學習本質",
         "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25282",
-        "date": "2026-12-28",
+        "date": "2026-12-29",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
+        "title": "馬來西亞華小教師跨海增能 SEL 輔導研習圓滿落幕",
+        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25288",
+        "date": "2026-12-29",
         "date_label": "發布日期",
         "summary": ""
       },
@@ -3206,20 +3220,6 @@
       {
         "title": "臺師大表藝系《舞告青春》原創音樂劇登場 啦啦隊精神演繹青春追夢故事",
         "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25284",
-        "date": "2026-12-28",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "永續所李叢禎教授剖析地緣政治風險與AI供應鏈 聚焦臺灣產業布局與經濟展望",
-        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25285",
-        "date": "2026-12-28",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "臺師大科學教育中心攜手桃園市政府教育局 53所學校215名學子走進科學世界 點燃探究熱情",
-        "url": "https://pr.ntnu.edu.tw/news/index.php?mode=data&id=25286",
         "date": "2026-12-28",
         "date_label": "發布日期",
         "summary": ""
@@ -3254,19 +3254,19 @@
         "show_summary": true
       },
       {
-        "title": "營養講座：外食族生存指南：怎麼吃才能顧健康？",
-        "url": "https://pr.ntnu.edu.tw/chirpy/ntnu_event.php?event=10970",
-        "date": "2026-12-24",
-        "date_label": "新增日期",
-        "summary": "活動時間：2026-12-29 14:00 ~ 2026-12-29 16:00 / 地點：google meet",
-        "show_summary": true
-      },
-      {
         "title": "2027年海外華語師資數位碩士在職專班熱烈招生中！",
         "url": "https://pr.ntnu.edu.tw/chirpy/ntnu_event.php?event=10969",
         "date": "2026-12-23",
         "date_label": "新增日期",
         "summary": "活動時間：2027-01-01 00:00 ~ 2027-03-31 23:59 / 地點：華語文教學系",
+        "show_summary": true
+      },
+      {
+        "title": "2027寒假溫水游泳班｜招生中",
+        "url": "https://pr.ntnu.edu.tw/chirpy/ntnu_event.php?event=10968",
+        "date": "2026-12-22",
+        "date_label": "新增日期",
+        "summary": "活動時間：2026-12-28 08:00 ~ 2027-12-31 23:55 / 地點：國立臺灣師範大學和平校區Ⅰ游泳館",
         "show_summary": true
       }
     ]
@@ -3555,6 +3555,13 @@
     "label": "教務處-招生公告",
     "announcements": [
       {
+        "title": "116學年度管理學院高階經理人企業管理碩士在職專班（EMBA）逕取名單",
+        "url": "https://www.aa.ntnu.edu.tw/zh_tw/admission/116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E7%AE%A1%E7%90%86%E5%AD%B8%E9%99%A2%E9%AB%98%E9%9A%8E%E7%B6%93%E7%90%86%E4%BA%BA%E4%BC%81%E6%A5%AD%E7%AE%A1%E7%90%86%E7%A2%A9%E5%A3%AB%E5%9C%A8%E8%81%B7%E5%B0%88%E7%8F%AD%EF%BC%88EMBA%EF%BC%89%E9%80%95%E5%8F%96%E5%90%8D%E5%96%AE-89331841",
+        "date": "2026-12-29",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "116學年度碩士班甄試入學第4梯次遞補名單",
         "url": "https://www.aa.ntnu.edu.tw/zh_tw/admission/116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E7%A2%A9%E5%A3%AB%E7%8F%AD%E7%94%84%E8%A9%A6%E5%85%A5%E5%AD%B8%E7%AC%AC4%E6%A2%AF%E6%AC%A1%E9%81%9E%E8%A3%9C%E5%90%8D%E5%96%AE-17153240",
         "date": "2026-12-24",
@@ -3581,13 +3588,6 @@
         "date": "2026-12-24",
         "date_label": "發布日期",
         "summary": ""
-      },
-      {
-        "title": "116學年度碩士班甄試入學第3梯次遞補名單",
-        "url": "https://www.aa.ntnu.edu.tw/zh_tw/admission/116%E5%AD%B8%E5%B9%B4%E5%BA%A6%E7%A2%A9%E5%A3%AB%E7%8F%AD%E7%94%84%E8%A9%A6%E5%85%A5%E5%AD%B8%E7%AC%AC3%E6%A2%AF%E6%AC%A1%E9%81%9E%E8%A3%9C%E5%90%8D%E5%96%AE-5179301",
-        "date": "2026-12-18",
-        "date_label": "發布日期",
-        "summary": ""
       }
     ]
   },
@@ -3595,7 +3595,7 @@
     "label": "通識教育中心-公告",
     "announcements": [
       {
-        "title": "誠徵教學助理-自主學習：自主探究",
+        "title": "誠徵教學助理-自主學習：自主探究AI課",
         "url": "https://www.cge.ntnu.edu.tw/article_d.php?lang=tw&tb=3&cid=18&id=1938",
         "date": "2026-12-28",
         "date_label": "發布日期",
@@ -5217,6 +5217,13 @@
     "label": "健康促進與衛生教育學系-最新消息",
     "announcements": [
       {
+        "title": "[轉知]【全國夏季學院】115年度寒假通識課程，報名12/28開始",
+        "url": "https://www.he.ntnu.edu.tw/index.php/2026/12/29/498/",
+        "date": "2026-12-29",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "【選課】115整學年度 第1學期+第2學期(日間學制+週末碩班)課表",
         "url": "https://www.he.ntnu.edu.tw/index.php/2026/12/28/1-292/",
         "date": "2026-12-28",
@@ -5240,13 +5247,6 @@
       {
         "title": "115-2學期日間學制(學/碩/博)選課日程表",
         "url": "https://www.he.ntnu.edu.tw/index.php/2026/12/10/1-303/",
-        "date": "2026-12-10",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "​115-2學期在職進修碩士學位班選課日程",
-        "url": "https://www.he.ntnu.edu.tw/index.php/2026/12/10/1-302/",
         "date": "2026-12-10",
         "date_label": "發布日期",
         "summary": ""
@@ -18877,6 +18877,20 @@
     "label": "高階經理人企業管理碩士在職專班(EMBA)-最新消息",
     "announcements": [
       {
+        "title": "臺師大EMBA 116學年度招生逕予錄取名單",
+        "url": "https://emba.ntnu.edu.tw/news/臺師大EMBA 116學年度招生逕予錄取名單.html",
+        "date": "2026-12-24",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
+        "title": "臺師大EMBA 116學年度招生 複試（口試）名單公告",
+        "url": "https://emba.ntnu.edu.tw/news/臺師大EMBA 116學年度招生 複試（口試）名單公告.html",
+        "date": "2026-12-29",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "【微醺法蘭西・第二場說明會圓滿落幕】葡萄酒、文化遺產與地方創生的深度對話",
         "url": "https://emba.ntnu.edu.tw/news/【微醺法蘭西・第二場說明會圓滿落幕】葡萄酒、文化遺產與地方創生的深度對話.html",
         "date": "2026-12-15",
@@ -18894,20 +18908,6 @@
         "title": "恭喜臺師大 EMBA 110 級陳思芳學姊，榮獲 2026 第 19 屆「100MVP 經理人」產品服務組 Super MVP！",
         "url": "https://emba.ntnu.edu.tw/news/恭喜臺師大 EMBA 110 級陳思芳學姊，榮獲 2026 第 19 屆「100MVP 經理人」產品服務組 Super MVP！.html",
         "date": "2026-12-03",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "狂賀！臺師大籃球經典隊勇奪2026第13屆全國EMBA籃球賽交流組冠軍！",
-        "url": "https://emba.ntnu.edu.tw/news/狂賀！臺師大籃球經典隊勇奪2026第13屆全國EMBA籃球賽交流組冠軍！.html",
-        "date": "2026-12-04",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "狂賀！臺師大 EMBA 羽球隊勇奪全國冠軍！",
-        "url": "https://emba.ntnu.edu.tw/news/狂賀！臺師大 EMBA 羽球隊勇奪全國冠軍！.html",
-        "date": "2026-11-25",
         "date_label": "發布日期",
         "summary": ""
       }
@@ -21388,6 +21388,13 @@
     "label": "人事室-法令宣導",
     "announcements": [
       {
+        "title": "發布修正「國立臺灣師範大學工作場所性騷擾與性別歧視防治及處理要點」部分規定，並自115年12月9日起生效，請查照。",
+        "url": "https://hrs.ntnu.edu.tw/GoWeb2/include/index.php?Page=A-2-2&news02=3189297036b33077d49622",
+        "date": "2026-12-29",
+        "date_label": "發布日期",
+        "summary": ""
+      },
+      {
         "title": "檢附法務部廉政署製作「受理揭弊機關的權責」簡報檔案1份",
         "url": "https://hrs.ntnu.edu.tw/GoWeb2/include/index.php?Page=A-2-2&news02=14110481606ae4377baa47c",
         "date": "2026-10-30",
@@ -21412,13 +21419,6 @@
         "title": "轉知內政部修正「簡任第十職等及警監四階以下未涉及國家安全利益或機密之公務員及警察人員赴大陸地區作業要點」第4點，並自中華民國115年3月1日生效，請查照。",
         "url": "https://hrs.ntnu.edu.tw/GoWeb2/include/index.php?Page=A-2-2&news02=50785161569c4e0f5b7041",
         "date": "2026-03-26",
-        "date_label": "發布日期",
-        "summary": ""
-      },
-      {
-        "title": "公益揭弊者保護法種子講師名單",
-        "url": "https://hrs.ntnu.edu.tw/GoWeb2/include/index.php?Page=A-2-2&news02=11637981069a408810bf87",
-        "date": "2026-03-01",
         "date_label": "發布日期",
         "summary": ""
       }
