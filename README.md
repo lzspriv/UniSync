@@ -13,7 +13,7 @@ UniSync 是一個針對國立臺灣師範大學公告來源設計的公告同步
 
 - 支援大量校內來源：目前設定檔包含 768 個公告分類、46 組 selector preset。見[爬蟲驗收報告](SCRAPER_REPORT.md)。
 - 多層級訂閱選單：依行政組織、學術單位、學院、系所、中心與公告類型整理。
-- 分類訂閱：使用者可以勾選自己關心的公告類別。
+- 分類訂閱：同一分類可從不同單位找到，勾選和取消會連動，計數與儲存只算一次。父層半選表示只訂閱了一部分。
 - 全域關鍵字雷達：使用者可以輸入關鍵字，未來只要新公告標題或來源命中就會通知。
 - 公告預覽：前端會讀取 `category-previews.json`，不用每次打開頁面都查 Supabase。
 - Live Feed：登入後顯示使用者訂閱與全域關鍵字命中的近期公告。
@@ -41,8 +41,8 @@ flowchart LR
 2. `main.py` 讀取 `config/university-config.json` 中的公告來源設定。
 3. `source_runner.py` 按主機分組，最多同時處理三組。同組循序抓取，依設定順序合併公告。
 4. 先批次確認已知網址，未命中時仍逐筆檢查原網址、正規化網址及別名。
-5. 新公告寫入 Supabase `announcements`。
-6. 系統比對使用者的分類訂閱與全域關鍵字。
+5. 新公告寫入 Supabase `announcements`。已知網址在其他分類再次出現時，只補齊缺少的分類，不重新推播。
+6. 非靜默模式下，系統只對符合日期條件的新公告比對分類訂閱與全域關鍵字。
 7. 若命中，透過 Discord 或 Telegram 發送通知。
 8. 輸出 `category-previews.json` 與 `source-health.json`。抓取失敗時保留上次預覽，詳見[維護指南](CONFIG_MAINTENANCE.md)。
 
@@ -172,9 +172,11 @@ python src\main.py
 - 分類訂閱：公告所屬分類符合使用者勾選的分類。
 - 全域關鍵字：公告標題、來源或分類標籤包含使用者設定的關鍵字。
 
-同一則公告如果同時符合多個分類或多個關鍵字，系統會盡量合併顯示，避免使用者收到重複通知。
+同一則公告如果同時符合多個分類或多個關鍵字，依 Discord Webhook 或 Telegram Bot 與 Chat ID 組合去重。Live Feed 合併同一公告的來源，選單與關鍵字各顯示一個觸發標籤。
 
-依臺北時間，早於今天往前 10 天的標準日期公告只補登，不通知。剛好 10 天、未知或無法解析的日期仍可能觸發。同步摘要中的推播次數是嘗試數，不代表送達。
+依臺北時間，早於今天往前 10 天的公告只補登，不通知，置頂也不例外。剛好 10 天仍可通知。未知或無法解析的日期不填入今天，另列為日期未知，仍可觸發。
+
+Actions 摘要按管道列出平台接受、失敗、結果不明和重試次數。平台接受不代表使用者已讀。僅在同一輪對連線建立逾時或短期限流的接收端重試一次，不跨排程補發。詳見[維護指南](CONFIG_MAINTENANCE.md#訂閱與推播驗證)。
 
 目前支援：
 
@@ -206,6 +208,7 @@ UniSync/
 ├── src/scraper.py                    # 解析器分派
 ├── src/scrapers/                     # 通用與各站專用解析器
 ├── src/notifier.py                   # Discord / Telegram 通知
+├── src/delivery.py                   # 接收端重試和匿名結果統計
 ├── src/announcement_repository.py    # Supabase announcement 寫入與查詢
 ├── src/announcement_identity.py      # 公告 URL 正規化與去重
 ├── src/preview_writer.py             # 預覽快取輸出
