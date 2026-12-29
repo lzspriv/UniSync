@@ -8,8 +8,10 @@ from dotenv import load_dotenv
 from supabase import create_client
 
 from announcement_identity import normalize_announcement_url
-from announcement_repository import announcement_exists, prefetch_existing, upsert_announcement_for_categories
+from announcement_repository import find_announcement, prefetch_existing, upsert_announcement_for_categories
 from config_loader import load_category_config
+from date_utils import parse_published_at
+from delivery import DeliveryReport
 from notifier import notify_announcement_once
 from preview_writer import write_category_previews
 from source_runner import run_checks
@@ -79,14 +81,10 @@ def print_scrape_summary(category_timings: list):
 
 
 def should_notify_announcement(item: dict, today: date = None) -> bool:
-    raw_date = str(item.get("date") or "").strip()
-    if raw_date in {"", "未知日期", "N/A"}:
+    parsed = parse_published_at(item.get("date"))
+    if not parsed:
         return True
-
-    try:
-        published_date = datetime.strptime(raw_date, "%Y-%m-%d").date()
-    except ValueError:
-        return True
+    published_date = date.fromisoformat(parsed[:10])
 
     reference_date = today or datetime.now(TAIPEI_TIMEZONE).date()
     cutoff_date = reference_date - timedelta(days=NOTIFICATION_MAX_AGE_DAYS)
@@ -94,10 +92,12 @@ def should_notify_announcement(item: dict, today: date = None) -> bool:
 
 
 def process_pending_announcements(
-    supabase_client, pending_by_url: dict, category_labels: dict, timings=None, *, silent=False
+    supabase_client, pending_by_url: dict, category_labels: dict, timings=None, *, silent=False, report=None
 ):
     total_dispatched = 0
     existing_count = 0
+    added_categories = 0
+    undated_count = 0
     new_count = 0
     backfilled_old_count = 0
     timings = timings if timings is not None else {}
@@ -114,10 +114,18 @@ def process_pending_announcements(
         category_names = [category_labels.get(category_id, category_id) for category_id in categories]
 
         started = perf_counter()
-        is_new_url = not announcement_exists(supabase_client, item.get("url", ""), announcement_exists_cache)
+        existing = find_announcement(supabase_client, item.get("url", ""), announcement_exists_cache)
         timings["查重"] += perf_counter() - started
-        if not is_new_url:
+        if existing:
             existing_count += 1
+            missing = [key for key in categories if key not in existing.categories]
+            if missing:
+                started = perf_counter()
+                upsert_announcement_for_categories(
+                    supabase_client, {**item, "url": existing.url}, missing, category_labels
+                )
+                timings["寫入"] += perf_counter() - started
+                added_categories += len(missing)
             continue
 
         started = perf_counter()
@@ -128,19 +136,25 @@ def process_pending_announcements(
             print(f"🗃️ [補登舊公告] {item['title']} ({', '.join(category_names)})")
             continue
 
-        new_count += 1
+        if parse_published_at(item.get("date")):
+            new_count += 1
+        else:
+            undated_count += 1
         if silent:
             continue
         print(f"✨ [新公告] {item['title']} ({', '.join(category_names)})")
 
         started = perf_counter()
-        dispatched_count = notify_announcement_once(supabase_client, item, categories, category_labels)
+        dispatched_count = notify_announcement_once(
+            supabase_client, item, categories, category_labels, report=report
+        )
         timings["通知"] += perf_counter() - started
         total_dispatched += dispatched_count
 
     print(
         f"📬 公告處理摘要：{len(pending_by_url)} 筆唯一公告，"
-        f"{existing_count} 筆已存在，{new_count} 筆近期新公告，"
+        f"{existing_count} 筆已存在（補齊 {added_categories} 個分類關聯），"
+        f"{new_count} 筆近期新公告，{undated_count} 筆日期未知，"
         f"{backfilled_old_count} 筆舊公告靜默補登。"
     )
     return total_dispatched
@@ -168,12 +182,14 @@ def run_sync(*, silent=False):
     ])
     report_health(results, update_health(results))
 
+    report = DeliveryReport()
     total_dispatched = process_pending_announcements(
         supabase_client,
         pending_by_url,
         category_labels,
         timings,
         silent=silent,
+        report=report,
     )
 
     allow_empty_category_ids = {
@@ -191,9 +207,11 @@ def run_sync(*, silent=False):
     sync_elapsed_seconds = perf_counter() - sync_started_at
     timing_summary = "、".join(f"{name} {elapsed:.2f}s" for name, elapsed in timings.items())
     print(f"各階段耗時：{timing_summary}")
+    print(report.summary())
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
             out.write(f"\n{mode}：{timing_summary}。共 {total_dispatched} 次推播嘗試。\n")
+            out.write(f"\n{report.summary()}\n")
     print(f"📄 預覽資料已寫入：{preview_path}")
     print(f"✅ 同步完成，共觸發 {total_dispatched} 次推播，總耗時 {sync_elapsed_seconds:.2f}s。")
 

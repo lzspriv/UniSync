@@ -17,4 +17,4 @@ def parse_published_at(date_str: str):
             return datetime.strptime(date_text, fmt).isoformat()
         except ValueError:
             continue
-    return datetime.utcnow().isoformat() + "Z"
+    return None

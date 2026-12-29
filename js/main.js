@@ -9,7 +9,7 @@ const liveFeedState = {
     fetchSourceLimit: 200,
     lookbackDays: 90,
     currentUserId: null,
-    isLoading: false
+    requestId: 0
 };
 
 function renderMenu() {
@@ -160,19 +160,31 @@ function renderMenu() {
 
     bindMenuToolbar();
     bindMenuInteractions();
+    window.dispatchEvent(new Event('menu:ready'));
 }
 
-/**
- * 階層式連動勾選邏輯[cite: 1]
- */
-function handleParentClick(parentCheckbox, containerId) {
-    const container = document.getElementById(containerId);
-    if (!container) return;
-    const isChecked = parentCheckbox.checked;
-    
-    // 勾選該容器下所有的 checkbox[cite: 1]
-    const allCheckboxes = container.querySelectorAll('input[type="checkbox"]');
-    allCheckboxes.forEach(cb => cb.checked = isChecked);
+function menuCategoryIds(checkedOnly = false) {
+    const selector = '#menu-container .child-checkbox' + (checkedOnly ? ':checked' : '');
+    return new Set(Array.from(document.querySelectorAll(selector), cb => cb.value));
+}
+
+// 同一分類可能出現在多個單位，選取、計數和儲存都以分類 ID 為準。
+function applyMenuSelection(ids) {
+    const selected = new Set();
+    document.querySelectorAll('#menu-container .child-checkbox').forEach(cb => {
+        cb.checked = ids.has(cb.value);
+        if (cb.checked) selected.add(cb.value);
+    });
+    document.querySelectorAll('#menu-container .parent-checkbox').forEach(cb => {
+        const group = cb.closest('.menu-row').nextElementSibling;
+        const any = Boolean(group.querySelector('.child-checkbox:checked'));
+        cb.indeterminate = any && Boolean(group.querySelector('.child-checkbox:not(:checked)'));
+        cb.checked = any && !cb.indeterminate;
+    });
+    const summary = document.getElementById('menu-selected-count');
+    if (summary) summary.textContent = `已選 ${selected.size}`;
+    if (document.getElementById('menu-selected-only')?.checked) window.applyMenuFilter?.();
+    return selected;
 }
 
 function syncAncestorHeights(content) {
@@ -245,6 +257,16 @@ function bindMenuInteractions() {
     if (container.dataset.menuInteractionsBound === 'true') return;
     container.dataset.menuInteractionsBound = 'true';
 
+    container.addEventListener('change', ({ target }) => {
+        if (!target.matches('.child-checkbox, .parent-checkbox')) return;
+        const changed = target.matches('.child-checkbox')
+            ? [target]
+            : target.closest('.menu-row').nextElementSibling.querySelectorAll('.child-checkbox');
+        const ids = menuCategoryIds(true);
+        changed.forEach(cb => target.checked ? ids.add(cb.value) : ids.delete(cb.value));
+        applyMenuSelection(ids);
+    });
+
     container.addEventListener('click', (event) => {
         const previewButton = event.target.closest('[data-preview-category]');
         if (previewButton && container.contains(previewButton)) {
@@ -290,15 +312,6 @@ function setMenuNodeExpanded(id, expanded) {
     setCollapsibleExpanded(content, expanded);
     updateMenuExpandedState(content, expanded);
 }
-
-function updateMenuSelectedSummary() {
-    const selectedCount = document.querySelectorAll('#menu-container .child-checkbox:checked').length;
-    const selectedCountEl = document.getElementById('menu-selected-count');
-    if (selectedCountEl) {
-        selectedCountEl.textContent = `已選 ${selectedCount}`;
-    }
-}
-window.updateMenuSelectedSummary = updateMenuSelectedSummary;
 
 function bindMenuToolbar() {
     const searchInput = document.getElementById('menu-search-input');
@@ -356,7 +369,6 @@ function bindMenuToolbar() {
     searchInput?.addEventListener('input', applyFilter);
     selectedOnly?.addEventListener('change', applyFilter);
     window.applyMenuFilter = applyFilter;
-    updateMenuSelectedSummary();
 
     expandAllBtn?.addEventListener('click', () => {
         document.querySelectorAll('#menu-container .collapsible-content').forEach(content => setMenuNodeExpanded(content.id, true));
@@ -366,29 +378,6 @@ function bindMenuToolbar() {
     collapseAllBtn?.addEventListener('click', () => {
         document.querySelectorAll('#menu-container .collapsible-content').forEach(content => setMenuNodeExpanded(content.id, false));
     });
-}
-
-// 將某一節點（child 或 parent）狀態向上同步至祖先 parent-checkbox
-function updateParentStates(startElem) {
-    // 從 startElem 找到它所屬的容器（若為 child 則為最近的 .collapsible-content；若為 parent 則找到其對應的 container）
-    let container = null;
-    if (startElem.classList.contains('child-checkbox')) {
-        container = startElem.closest('.collapsible-content');
-    } else if (startElem.classList.contains('parent-checkbox')) {
-        const row = startElem.closest('.menu-row');
-        container = row ? row.nextElementSibling : null;
-    }
-
-    while (container) {
-        const row = container.previousElementSibling; // menu-row
-        const parentCheckbox = row ? row.querySelector('.parent-checkbox') : null;
-        if (parentCheckbox) {
-            const anyChildChecked = container.querySelectorAll('.child-checkbox:checked').length > 0;
-            parentCheckbox.checked = anyChildChecked;
-        }
-        // 繼續往上尋找包含當前 row 的父層容器
-        container = row ? row.closest('.collapsible-content') : null;
-    }
 }
 
 function escapeHtml(value) {
@@ -1025,14 +1014,14 @@ async function fetchFeedWithFallback(userId) {
 }
 
 async function reloadLiveFeedForUser(userId) {
-    if (!userId || liveFeedState.isLoading) return;
-    liveFeedState.isLoading = true;
+    if (!userId) return;
+    const requestId = ++liveFeedState.requestId;
     liveFeedState.currentUserId = userId;
     setLiveFeedStatus('最近命中載入中...', 'loading');
 
     try {
         const fetchedItems = await fetchFeedWithFallback(userId);
-        // aggregate same announcement (by canonical URL) to combine multiple triggers/tags
+        if (requestId !== liveFeedState.requestId) return;
         const aggregatedItems = aggregateFeedItems(fetchedItems);
         setGlobalKeywordMatchCount(countGlobalKeywordMatches(aggregatedItems));
 
@@ -1048,10 +1037,9 @@ async function reloadLiveFeedForUser(userId) {
         renderFeedItems(true);
         setLiveFeedStatus(`已載入 ${Math.min(liveFeedState.visibleCount, items.length)} / ${items.length} 筆。`);
     } catch (err) {
+        if (requestId !== liveFeedState.requestId) return;
         console.error('載入 Live Feed 失敗', err);
         resetLiveFeedWithStatus('載入最近命中失敗，請稍後再試。', 'error');
-    } finally {
-        liveFeedState.isLoading = false;
     }
 }
 
@@ -1082,13 +1070,18 @@ async function initializeLiveFeed() {
         return;
     }
 
-    _supabase.auth.onAuthStateChange((_event, session) => {
-        if (session?.user?.id) {
-            reloadLiveFeedForUser(session.user.id);
-        } else {
+    const syncFeedSession = session => {
+        const userId = session?.user?.id;
+        if (!userId) {
+            ++liveFeedState.requestId;
+            liveFeedState.currentUserId = null;
             resetLiveFeedWithStatus('請先登入以載入最近命中。');
+        } else if (userId !== liveFeedState.currentUserId) {
+            resetLiveFeedWithStatus('最近命中載入中...');
+            reloadLiveFeedForUser(userId);
         }
-    });
+    };
+    _supabase.auth.onAuthStateChange((_event, session) => syncFeedSession(session));
 
     window.addEventListener('subscriptions:updated', async (e) => {
         const nextUserId = e?.detail?.userId || liveFeedState.currentUserId;
@@ -1105,11 +1098,7 @@ async function initializeLiveFeed() {
     });
 
     const { data: { session } } = await _supabase.auth.getSession();
-    if (session?.user?.id) {
-        await reloadLiveFeedForUser(session.user.id);
-    } else {
-        resetLiveFeedWithStatus('請先登入以載入最近命中。');
-    }
+    syncFeedSession(session);
 }
 
 function initializeMobileSidebar() {
@@ -1155,21 +1144,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     initializeMobileSidebar();
     renderMenu();
     initializePreviewModal();
-
-    const menuContainer = document.getElementById('menu-container');
-    if (menuContainer) {
-        menuContainer.addEventListener('change', (e) => {
-            const target = e.target;
-            if (target.matches('.child-checkbox')) {
-                updateParentStates(target);
-            } else if (target.matches('.parent-checkbox')) {
-                handleParentClick(target, target.dataset.parentTarget);
-                updateParentStates(target);
-            }
-            updateMenuSelectedSummary();
-            window.applyMenuFilter?.();
-        });
-    }
 
     await initializeLiveFeed();
 });

@@ -2,8 +2,9 @@ import logging
 from html import escape as escape_html
 from urllib.parse import quote
 
-import requests
 from supabase import Client
+
+from delivery import post_notification
 
 
 PROFILE_NOTIFICATION_COLUMNS = "discord_webhook,telegram_bot_token,telegram_chat_id"
@@ -61,7 +62,7 @@ def empty_notification_targets():
     }
 
 
-def fetch_profiles(supabase: Client, user_ids=None, include_keywords=False):
+def fetch_profiles(supabase: Client, user_ids=None, include_keywords=False, *, report=None):
     columns = PROFILE_NOTIFICATION_KEYWORD_COLUMNS if include_keywords else PROFILE_NOTIFICATION_COLUMNS
     query = supabase.from_("profiles").select(columns)
     if user_ids is not None:
@@ -70,7 +71,9 @@ def fetch_profiles(supabase: Client, user_ids=None, include_keywords=False):
     try:
         return query.execute()
     except Exception as e:
-        logging.warning(f"讀取 Telegram 欄位失敗，暫時退回 Discord 欄位: {e}")
+        if report is not None:
+            report.lookup_errors += 1
+        logging.warning("讀取通知設定失敗，暫時退回 Discord 欄位: %s", type(e).__name__)
         fallback_columns = "discord_webhook,keywords" if include_keywords else "discord_webhook"
         query = supabase.from_("profiles").select(fallback_columns)
         if user_ids is not None:
@@ -97,11 +100,11 @@ def get_subscriptions_for_category(supabase: Client, category_id: str):
         return webhooks
 
     except Exception as e:
-        logging.error(f"從 Supabase 獲取訂閱時出錯: {e}")
+        logging.error("從 Supabase 獲取訂閱時出錯: %s", type(e).__name__)
         return []
 
 
-def get_notification_targets_for_category(supabase: Client, category_id: str):
+def get_notification_targets_for_category(supabase: Client, category_id: str, *, report=None):
     """
     根據 category_id 取得 Discord 與 Telegram 通知目標。
     """
@@ -112,14 +115,16 @@ def get_notification_targets_for_category(supabase: Client, category_id: str):
         if not user_ids:
             return empty_notification_targets()
 
-        res_profiles = fetch_profiles(supabase, user_ids)
+        res_profiles = fetch_profiles(supabase, user_ids, report=report)
         targets = empty_notification_targets()
         for profile in res_profiles.data or []:
             merge_notification_targets(targets, get_profile_notification_targets(profile))
         return targets
 
     except Exception as e:
-        logging.error(f"從 Supabase 獲取通知目標時出錯: {e}")
+        if report is not None:
+            report.lookup_errors += 1
+        logging.error("從 Supabase 獲取通知目標時出錯: %s", type(e).__name__)
         return empty_notification_targets()
 
 def format_keyword_badges(keywords: list):
@@ -177,7 +182,7 @@ def build_discord_embed(category_label: str, announcement: dict, matched_keyword
     return embed
 
 
-def send_discord_notification(webhook_url: str, category_id: str, announcements: list, matched_keywords: list = None):
+def send_discord_notification(webhook_url: str, category_id: str, announcements: list, matched_keywords: list = None, *, report=None):
     """
     將新公告發送到指定的 Discord Webhook URL。
     """
@@ -193,14 +198,7 @@ def send_discord_notification(webhook_url: str, category_id: str, announcements:
         "embeds": embeds
     }
 
-    try:
-        response = requests.post(webhook_url, json=payload, timeout=5)
-        response.raise_for_status()
-        logging.info("成功發送 Discord 通知")
-    except requests.RequestException as e:
-        status_code = getattr(getattr(e, "response", None), "status_code", None)
-        detail = f"HTTP {status_code}" if status_code else e.__class__.__name__
-        logging.warning(f"Discord 通知發送失敗: {detail}")
+    return post_notification("Discord", webhook_url, payload, 5, report)
 
 
 def truncate_text(value: str, limit: int = 600):
@@ -243,7 +241,7 @@ def build_telegram_message(category_label: str, announcement: dict, matched_keyw
     return truncate_text(message, 4000)
 
 
-def send_telegram_notification(bot_token: str, chat_id: str, category_id: str, announcements: list, matched_keywords: list = None):
+def send_telegram_notification(bot_token: str, chat_id: str, category_id: str, announcements: list, matched_keywords: list = None, *, report=None):
     """
     使用 Telegram Bot API 將新公告送到指定 chat_id。
     """
@@ -252,6 +250,7 @@ def send_telegram_notification(bot_token: str, chat_id: str, category_id: str, a
 
     endpoint = f"https://api.telegram.org/bot{bot_token}/sendMessage"
 
+    all_accepted = True
     for anno in announcements[:5]:
         payload = {
             "chat_id": chat_id,
@@ -260,14 +259,9 @@ def send_telegram_notification(bot_token: str, chat_id: str, category_id: str, a
             "link_preview_options": {"is_disabled": True},
         }
 
-        try:
-            response = requests.post(endpoint, json=payload, timeout=8)
-            response.raise_for_status()
-            logging.info(f"成功發送 Telegram 通知到 chat_id={chat_id}")
-        except requests.RequestException as e:
-            status_code = getattr(getattr(e, "response", None), "status_code", None)
-            detail = f"HTTP {status_code}" if status_code else e.__class__.__name__
-            logging.warning(f"Telegram 通知發送失敗: {detail}")
+        if not post_notification("Telegram", endpoint, payload, 8, report):
+            all_accepted = False
+    return all_accepted
 
 
 def notify_users(supabase: Client, category_id: str, new_announcements: list):
@@ -306,13 +300,13 @@ def get_subscriptions_for_categories(supabase: Client, category_ids: list):
     return list(webhook_set)
 
 
-def get_notification_targets_for_categories(supabase: Client, category_ids: list):
+def get_notification_targets_for_categories(supabase: Client, category_ids: list, *, report=None):
     """
     根據多個 category_id 合併 Discord 與 Telegram 通知目標，並去重。
     """
     targets = empty_notification_targets()
     for category_id in category_ids:
-        merge_notification_targets(targets, get_notification_targets_for_category(supabase, category_id))
+        merge_notification_targets(targets, get_notification_targets_for_category(supabase, category_id, report=report))
     return targets
 
 
@@ -361,7 +355,8 @@ def get_global_keyword_subscriptions(
     supabase: Client,
     item: dict,
     category_ids: list,
-    category_labels: dict = None
+    category_labels: dict = None,
+    *, report=None,
 ):
     """
     找出全域關鍵字命中的通知目標。
@@ -377,9 +372,11 @@ def get_global_keyword_subscriptions(
         return {"discord": {}, "telegram": {}}
 
     try:
-        res_profiles = fetch_profiles(supabase, include_keywords=True)
+        res_profiles = fetch_profiles(supabase, include_keywords=True, report=report)
     except Exception as e:
-        logging.error(f"讀取全域關鍵字訂閱者失敗: {e}")
+        if report is not None:
+            report.lookup_errors += 1
+        logging.error("讀取全域關鍵字訂閱者失敗: %s", type(e).__name__)
         return {"discord": {}, "telegram": {}}
 
     matches = {
@@ -403,13 +400,13 @@ def get_global_keyword_subscriptions(
     return matches
 
 
-def notify_announcement_once(supabase: Client, item: dict, category_ids: list, category_labels: dict = None):
+def notify_announcement_once(supabase: Client, item: dict, category_ids: list, category_labels: dict = None, *, report=None):
     """
     對同一則公告（同 URL）只推播一次：
     - 將多個分類的訂閱者合併
     - 將全域關鍵字命中的訂閱者合併
-    - 每個 webhook 僅發送一次
-    回傳實際嘗試推播的 webhook 數量。
+    - 以接收端去重；暫時性失敗只重試該接收端
+    回傳接收目標數量，不將重試另算為新目標。
     """
     if not item or not category_ids:
         return 0
@@ -417,8 +414,8 @@ def notify_announcement_once(supabase: Client, item: dict, category_ids: list, c
     category_labels = category_labels or {}
     friendly_names = [category_labels.get(cat_id, cat_id) for cat_id in sorted(category_ids)]
     category_label = "\n".join(friendly_names)
-    category_targets = get_notification_targets_for_categories(supabase, category_ids)
-    keyword_matches = get_global_keyword_subscriptions(supabase, item, category_ids, category_labels)
+    category_targets = get_notification_targets_for_categories(supabase, category_ids, report=report)
+    keyword_matches = get_global_keyword_subscriptions(supabase, item, category_ids, category_labels, report=report)
     discord_targets = sorted(category_targets["discord"] | set(keyword_matches["discord"].keys()))
     telegram_targets = sorted(category_targets["telegram"] | set(keyword_matches["telegram"].keys()))
     total_targets = len(discord_targets) + len(telegram_targets)
@@ -444,13 +441,12 @@ def notify_announcement_once(supabase: Client, item: dict, category_ids: list, c
     }
 
     for webhook in discord_targets:
-        labels = list(friendly_names)
         matched_keywords = keyword_matches["discord"].get(webhook, [])
 
-        send_discord_notification(webhook, "\n".join(labels), [send_item], matched_keywords)
+        send_discord_notification(webhook, category_label, [send_item], matched_keywords, report=report)
 
     for bot_token, chat_id in telegram_targets:
         matched_keywords = keyword_matches["telegram"].get((bot_token, chat_id), [])
-        send_telegram_notification(bot_token, chat_id, "\n".join(friendly_names), [send_item], matched_keywords)
+        send_telegram_notification(bot_token, chat_id, category_label, [send_item], matched_keywords, report=report)
 
     return total_targets

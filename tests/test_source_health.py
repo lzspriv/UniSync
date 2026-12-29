@@ -119,4 +119,5 @@ def test_sync_preserves_old_preview_on_allowed_empty_failure(tmp_path, monkeypat
         report = summary.read_text(encoding="utf-8")
         assert "HTTP 404" in report and "沿用舊預覽：1" in report
         assert "擷取與合併" in report and "0 次推播嘗試" in report
+        assert "Discord：接受 0" in report and "Telegram：接受 0" in report
         send.assert_not_called()
