@@ -1,3 +1,4 @@
+from dataclasses import dataclass, field
 from urllib.parse import quote
 
 import httpx
@@ -6,6 +7,12 @@ from supabase import Client
 
 from announcement_identity import build_announcement_url_candidates, normalize_announcement_url
 from date_utils import parse_published_at
+
+
+@dataclass
+class StoredAnnouncement:
+    url: str
+    categories: set[str] = field(default_factory=set)
 
 
 def url_batches(urls, max_bytes=5500, max_count=40):
@@ -38,7 +45,7 @@ def prefetch_existing(supabase_client: Client, urls):
         try:
             response = (
                 supabase_client.table("announcements")
-                .select("url")
+                .select("url,category_id")
                 .in_("url", batch)
                 .execute()
             )
@@ -47,14 +54,16 @@ def prefetch_existing(supabase_client: Client, urls):
             break
         for row in response.data:
             if row["url"] in batch:
-                cache[normalize_announcement_url(row["url"])] = True
+                key = normalize_announcement_url(row["url"])
+                stored = cache.setdefault(key, StoredAnnouncement(row["url"]))
+                stored.categories.add(row["category_id"])
     return cache
 
 
-def announcement_exists(supabase_client: Client, raw_url: str, cache: dict):
+def find_announcement(supabase_client: Client, raw_url: str, cache: dict) -> StoredAnnouncement | None:
     normalized_url = normalize_announcement_url(raw_url)
     if not normalized_url:
-        return False
+        return None
 
     if normalized_url in cache:
         return cache[normalized_url]
@@ -62,29 +71,33 @@ def announcement_exists(supabase_client: Client, raw_url: str, cache: dict):
     for candidate in build_announcement_url_candidates(raw_url):
         existing = (
             supabase_client.table("announcements")
-            .select("id")
+            .select("category_id")
             .eq("url", candidate)
-            .limit(1)
             .execute()
         )
         if existing.data:
-            cache[normalized_url] = True
-            return True
+            stored = StoredAnnouncement(candidate, {row["category_id"] for row in existing.data})
+            cache[normalized_url] = stored
+            return stored
 
-    cache[normalized_url] = False
-    return False
+    cache[normalized_url] = None
+    return None
 
 
 def upsert_announcement_for_categories(supabase_client: Client, item: dict, category_ids: list, category_labels: dict):
-    for category_id in category_ids:
-        supabase_client.table("announcements").upsert(
-            {
-                "title": item["title"],
-                "url": item["url"],
-                "category_id": category_id,
-                "source": category_labels.get(category_id, category_id),
-                "trigger_type": "menu",
-                "published_at": parse_published_at(item.get("date")),
-            },
-            on_conflict="url,category_id",
-        ).execute()
+    published_at = parse_published_at(item.get("date"))
+    rows = [
+        {
+            "title": item["title"],
+            "url": item["url"],
+            "category_id": category_id,
+            "source": category_labels.get(category_id, category_id),
+            "trigger_type": "menu",
+            "published_at": published_at,
+        }
+        for category_id in category_ids
+    ]
+    # A capped lookup may have omitted an existing tag. Never overwrite that row.
+    supabase_client.table("announcements").upsert(
+        rows, on_conflict="url,category_id", ignore_duplicates=True,
+    ).execute()

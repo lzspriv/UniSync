@@ -8,8 +8,9 @@ from dotenv import load_dotenv
 from supabase import create_client
 
 from announcement_identity import normalize_announcement_url
-from announcement_repository import announcement_exists, prefetch_existing, upsert_announcement_for_categories
+from announcement_repository import find_announcement, prefetch_existing, upsert_announcement_for_categories
 from config_loader import load_category_config
+from date_utils import parse_published_at
 from notifier import notify_announcement_once
 from preview_writer import write_category_previews
 from source_runner import run_checks
@@ -79,14 +80,10 @@ def print_scrape_summary(category_timings: list):
 
 
 def should_notify_announcement(item: dict, today: date = None) -> bool:
-    raw_date = str(item.get("date") or "").strip()
-    if raw_date in {"", "未知日期", "N/A"}:
+    parsed = parse_published_at(item.get("date"))
+    if not parsed:
         return True
-
-    try:
-        published_date = datetime.strptime(raw_date, "%Y-%m-%d").date()
-    except ValueError:
-        return True
+    published_date = date.fromisoformat(parsed[:10])
 
     reference_date = today or datetime.now(TAIPEI_TIMEZONE).date()
     cutoff_date = reference_date - timedelta(days=NOTIFICATION_MAX_AGE_DAYS)
@@ -98,6 +95,8 @@ def process_pending_announcements(
 ):
     total_dispatched = 0
     existing_count = 0
+    added_categories = 0
+    undated_count = 0
     new_count = 0
     backfilled_old_count = 0
     timings = timings if timings is not None else {}
@@ -114,10 +113,18 @@ def process_pending_announcements(
         category_names = [category_labels.get(category_id, category_id) for category_id in categories]
 
         started = perf_counter()
-        is_new_url = not announcement_exists(supabase_client, item.get("url", ""), announcement_exists_cache)
+        existing = find_announcement(supabase_client, item.get("url", ""), announcement_exists_cache)
         timings["查重"] += perf_counter() - started
-        if not is_new_url:
+        if existing:
             existing_count += 1
+            missing = [key for key in categories if key not in existing.categories]
+            if missing:
+                started = perf_counter()
+                upsert_announcement_for_categories(
+                    supabase_client, {**item, "url": existing.url}, missing, category_labels
+                )
+                timings["寫入"] += perf_counter() - started
+                added_categories += len(missing)
             continue
 
         started = perf_counter()
@@ -128,7 +135,10 @@ def process_pending_announcements(
             print(f"🗃️ [補登舊公告] {item['title']} ({', '.join(category_names)})")
             continue
 
-        new_count += 1
+        if parse_published_at(item.get("date")):
+            new_count += 1
+        else:
+            undated_count += 1
         if silent:
             continue
         print(f"✨ [新公告] {item['title']} ({', '.join(category_names)})")
@@ -140,7 +150,8 @@ def process_pending_announcements(
 
     print(
         f"📬 公告處理摘要：{len(pending_by_url)} 筆唯一公告，"
-        f"{existing_count} 筆已存在，{new_count} 筆近期新公告，"
+        f"{existing_count} 筆已存在（補齊 {added_categories} 個分類關聯），"
+        f"{new_count} 筆近期新公告，{undated_count} 筆日期未知，"
         f"{backfilled_old_count} 筆舊公告靜默補登。"
     )
     return total_dispatched

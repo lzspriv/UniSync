@@ -70,4 +70,10 @@ def build_announcement_url_candidates(raw_url: str):
             ):
                 add_candidate(urlunsplit((parsed.scheme, parsed.netloc, alias_path, parsed.query, "")))
 
+    # A stored WordPress permalink may have a slash even when this feed omits it.
+    for candidate in list(candidates):
+        parts = urlsplit(candidate)
+        if parts.path and not parts.path.endswith("/"):
+            add_candidate(parts._replace(path=parts.path + "/").geturl())
+
     return candidates
