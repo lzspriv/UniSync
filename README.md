@@ -7,11 +7,11 @@ UniSync 是一個針對國立臺灣師範大學公告來源設計的公告同步
 - 靜態前端儀表板：Google 登入、公告來源選單、公告預覽、Live Feed、通知偏好設定。
 - Python 爬蟲引擎：定時抓取各校網公告，解析日期、標題、連結、置頂公告與特殊網站格式。
 - Supabase 後端：儲存使用者、訂閱偏好、公告資料與全域關鍵字。
-- GitHub Actions 自動化：每小時執行爬蟲，寫入 Supabase，更新前端預覽快取。
+- GitHub Actions 自動化：設定為每小時整點排程，實際啟動及完成時間以執行紀錄為準。
 
 ## 專案特色
 
-- 支援大量校內來源：目前設定檔包含 760 個公告分類、41 組 selector preset。
+- 支援大量校內來源：目前設定檔包含 768 個公告分類、46 組 selector preset。見[爬蟲驗收報告](SCRAPER_REPORT.md)。
 - 多層級訂閱選單：依行政組織、學術單位、學院、系所、中心與公告類型整理。
 - 分類訂閱：使用者可以勾選自己關心的公告類別。
 - 全域關鍵字雷達：使用者可以輸入關鍵字，未來只要新公告標題或來源命中就會通知。
@@ -39,12 +39,12 @@ flowchart LR
 
 1. GitHub Actions 依排程執行 `src/main.py`。
 2. `main.py` 讀取 `config/university-config.json` 中的公告來源設定。
-3. `scraper.py` 根據每個分類的 selector 或特殊 parser 抓取公告。
-4. 系統以公告 URL 判斷是否為新公告。
+3. `source_runner.py` 按主機分組，最多同時處理三組。同組循序抓取，依設定順序合併公告。
+4. 先批次確認已知網址，未命中時仍逐筆檢查原網址、正規化網址及別名。
 5. 新公告寫入 Supabase `announcements`。
 6. 系統比對使用者的分類訂閱與全域關鍵字。
 7. 若命中，透過 Discord 或 Telegram 發送通知。
-8. 同步產生 `category-previews.json`，供前端公告預覽使用。
+8. 輸出 `category-previews.json` 與 `source-health.json`。抓取失敗時保留上次預覽，詳見[維護指南](CONFIG_MAINTENANCE.md)。
 
 ## 前端功能
 
@@ -72,9 +72,7 @@ flowchart LR
 - `user_subscriptions`：使用者訂閱的分類。
 - `announcements`：爬蟲同步後的公告資料。
 
-資料庫索引、RLS policy 與 Live Feed RPC 可以參考：
-
-- `sql/migration.sql`
+完整資料庫初始化腳本尚未納入版本控制。同步需既有資料表與 `announcements(url, category_id)` 唯一約束。只做本機測試與來源檢查無須資料庫。
 
 GitHub Actions 執行爬蟲時需要使用 Supabase service role key，請放在 GitHub Repository Secrets：
 
@@ -100,7 +98,7 @@ GitHub Actions 執行爬蟲時需要使用 Supabase service role key，請放在
 1. 在 `categories` 新增分類設定。
 2. 在 `schema` 中把分類放到對應單位底下。
 3. 若網站格式特殊，新增或調整 `selectors.parser`。
-4. 執行設定檢查。
+4. 新增或移除分類時先執行 `python scripts/sync_category_previews.py`，再做設定檢查。
 
 更完整的維護規則請看：
 
@@ -113,10 +111,10 @@ GitHub Actions 執行爬蟲時需要使用 Supabase service role key，請放在
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+pip install -r requirements-dev.txt
 ```
 
-### 2. 建立環境變數
+### 2. 建立環境變數（只做唯讀測試可略過）
 
 在專案根目錄建立 `.env`：
 
@@ -125,13 +123,17 @@ SUPABASE_URL=你的 Supabase URL
 SUPABASE_KEY=你的 Supabase service role key
 ```
 
-### 3. 驗證設定檔
+### 3. 驗證設定、執行測試與唯讀抽查
 
 ```powershell
 python scripts\validate_config.py
+python -m pytest -q -p no:cacheprovider tests
+python scripts\check_all_sources.py --category-id gismee_news
 ```
 
 ### 4. 執行爬蟲同步
+
+注意：此步驟會寫入 Supabase、更新本機快取，且可能實際通知訂閱者。測試來源請用上一步的唯讀指令。
 
 ```powershell
 python src\main.py
@@ -156,10 +158,10 @@ python src\main.py
 
 目前設定：
 
-- 每小時執行一次。
+- 設定每小時整點排程，工作上限 45 分鐘。
 - 執行 `scripts/validate_config.py`。
-- 執行 `python src/main.py`。
-- 如果 `category-previews.json` 有更新，會自動 commit 並 push。
+- 手動輸入非空的 `category_id` 只檢查該分類，不寫入或發送。留空或定時執行則會執行正式的 `python src/main.py`。
+- 摘要列出來源健康、失敗詳情及耗時。完整同步成功後自動提交有變動的預覽與健康紀錄。
 - 預覽快取 commit 使用 `[skip ci]`，避免更新快取又再次觸發 CI。
 
 ## 通知邏輯
@@ -170,6 +172,8 @@ python src\main.py
 - 全域關鍵字：公告標題、來源或分類標籤包含使用者設定的關鍵字。
 
 同一則公告如果同時符合多個分類或多個關鍵字，系統會盡量合併顯示，避免使用者收到重複通知。
+
+依臺北時間，早於今天往前 10 天的標準日期公告只補登，不通知。剛好 10 天、未知或無法解析的日期仍可能觸發。同步摘要中的推播次數是嘗試數，不代表送達。
 
 目前支援：
 
@@ -194,14 +198,18 @@ UniSync/
 ├── js/menu-data.js                   # 載入選單設定
 ├── scripts/validate_config.py        # 設定檔驗證
 ├── scripts/test_telegram_notification.py
-├── sql/migration.sql                 # Supabase schema / RLS / RPC
+├── scripts/check_all_sources.py      # 唯讀檢查
+├── src/source_runner.py              # 分組、並行與穩定排序
+├── src/source_health.py              # 來源狀態與 Actions 摘要
 ├── src/main.py                       # 爬蟲同步入口
-├── src/scraper.py                    # 公告解析器
+├── src/scraper.py                    # 解析器分派
+├── src/scrapers/                     # 通用與各站專用解析器
 ├── src/notifier.py                   # Discord / Telegram 通知
 ├── src/announcement_repository.py    # Supabase announcement 寫入與查詢
 ├── src/announcement_identity.py      # 公告 URL 正規化與去重
 ├── src/preview_writer.py             # 預覽快取輸出
 ├── category-previews.json            # 前端公告預覽快取
+├── source-health.json                # 首次正式同步後產生
 └── index.html                        # 前端入口
 ```
 
@@ -219,7 +227,6 @@ UniSync/
 - 增加 Email 通知。
 - 提供 RSS feed。
 - 在後台顯示各來源健康狀態與最近爬取時間。
-- 把特殊 parser 再模組化，降低 `scraper.py` 長度。
 - 增加使用者端通知測試按鈕。
 - 補上更多單元測試與整合測試。
 
