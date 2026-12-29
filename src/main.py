@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from supabase import create_client
 
 from announcement_identity import normalize_announcement_url
-from announcement_repository import announcement_exists, upsert_announcement_for_categories
+from announcement_repository import announcement_exists, prefetch_existing, upsert_announcement_for_categories
 from config_loader import load_category_config
 from notifier import notify_announcement_once
 from preview_writer import write_category_previews
@@ -92,24 +92,34 @@ def should_notify_announcement(item: dict, today: date = None) -> bool:
     return published_date >= cutoff_date
 
 
-def process_pending_announcements(supabase_client, pending_by_url: dict, category_labels: dict):
+def process_pending_announcements(supabase_client, pending_by_url: dict, category_labels: dict, timings=None):
     total_dispatched = 0
     existing_count = 0
     new_count = 0
     backfilled_old_count = 0
-    announcement_exists_cache = {}
+    timings = timings if timings is not None else {}
+    started = perf_counter()
+    announcement_exists_cache = prefetch_existing(
+        supabase_client, (data["item"].get("url") for data in pending_by_url.values())
+    )
+    timings["查重"] = perf_counter() - started
+    timings["寫入"] = timings["通知"] = 0
 
     for data in pending_by_url.values():
         item = data["item"]
         categories = sorted(data["categories"])
         category_names = [category_labels.get(category_id, category_id) for category_id in categories]
 
+        started = perf_counter()
         is_new_url = not announcement_exists(supabase_client, item.get("url", ""), announcement_exists_cache)
+        timings["查重"] += perf_counter() - started
         if not is_new_url:
             existing_count += 1
             continue
 
+        started = perf_counter()
         upsert_announcement_for_categories(supabase_client, item, categories, category_labels)
+        timings["寫入"] += perf_counter() - started
         if not should_notify_announcement(item):
             backfilled_old_count += 1
             print(f"🗃️ [補登舊公告] {item['title']} ({', '.join(category_names)})")
@@ -118,7 +128,9 @@ def process_pending_announcements(supabase_client, pending_by_url: dict, categor
         new_count += 1
         print(f"✨ [新公告] {item['title']} ({', '.join(category_names)})")
 
+        started = perf_counter()
         dispatched_count = notify_announcement_once(supabase_client, item, categories, category_labels)
+        timings["通知"] += perf_counter() - started
         total_dispatched += dispatched_count
 
     print(
@@ -136,11 +148,13 @@ def run_sync():
     supabase_client = create_supabase_client()
 
     print("🚀 UniSync 開始同步...")
+    started = perf_counter()
     pending_by_url, category_previews, results = collect_announcements(
         category_urls,
         category_labels,
         full_categories,
     )
+    timings = {"擷取與合併": perf_counter() - started}
     print_scrape_summary([
         (result.elapsed_seconds, key, category_labels[key], len(result.items))
         for key, result in results.items()
@@ -151,6 +165,7 @@ def run_sync():
         supabase_client,
         pending_by_url,
         category_labels,
+        timings,
     )
 
     allow_empty_category_ids = {
@@ -158,12 +173,19 @@ def run_sync():
         for category_id, result in results.items()
         if result.status == "expected_empty"
     }
+    started = perf_counter()
     preview_path = write_category_previews(
         category_previews,
         category_labels,
         allow_empty_category_ids=allow_empty_category_ids,
     )
+    timings["預覽"] = perf_counter() - started
     sync_elapsed_seconds = perf_counter() - sync_started_at
+    timing_summary = "、".join(f"{name} {elapsed:.2f}s" for name, elapsed in timings.items())
+    print(f"各階段耗時：{timing_summary}")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+            out.write(f"\n{timing_summary}。共 {total_dispatched} 次推播嘗試。\n")
     print(f"📄 預覽資料已寫入：{preview_path}")
     print(f"✅ 同步完成，共觸發 {total_dispatched} 次推播，總耗時 {sync_elapsed_seconds:.2f}s。")
 
