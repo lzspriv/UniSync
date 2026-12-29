@@ -4,6 +4,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
 from scraper_http import build_request_options, create_request_session
+from source_health import empty_html, exception_result, http_failure
 from scraper_parsing import (
     article_matches_selector,
     normalize_whitespace,
@@ -24,8 +25,7 @@ def fetch_html_announcements(url, category_name, scraper_config):
         response.encoding = "utf-8"
 
         if response.status_code != 200:
-            print(f"⚠️ 無法讀取 {category_name}: {response.status_code}")
-            return []
+            return http_failure(response.status_code)
 
         soup = BeautifulSoup(response.text, "html.parser")
         all_news = []
@@ -36,6 +36,9 @@ def fetch_html_announcements(url, category_name, scraper_config):
         article_selector = scraper_config.get("article", "#blog-entries article")
         articles = soup.select(article_selector)
         if not articles:
+            empty = empty_html(soup, scraper_config)
+            if empty.status == "expected_empty":
+                return empty
             page_title = normalize_whitespace(
                 soup.title.get_text(" ", strip=True) if soup.title else "(no title)"
             )
@@ -48,6 +51,7 @@ def fetch_html_announcements(url, category_name, scraper_config):
                 f"url={final_url}，title={page_title!r}，"
                 f"content-type={content_type!r}，html-length={len(response.text)}"
             )
+            return empty
         pinned_selector = scraper_config.get("pinned")
         include_summary = scraper_config.get("include_summary", False)
         date_label = scraper_config.get("date_label", "發布日期")
@@ -148,7 +152,8 @@ def fetch_html_announcements(url, category_name, scraper_config):
                     if date_is_known and len(all_news) >= 10 and old_articles_count >= 5:
                         break
 
+        if not all_news:
+            return empty_html(soup, scraper_config)
         return all_news[:5] if len(recent_news) < 5 else recent_news
     except Exception as error:
-        print(f"❌ 爬取 {category_name} 時發生異常: {error}")
-        return []
+        return exception_result(error)

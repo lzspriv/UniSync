@@ -1,10 +1,10 @@
 import ssl
+from contextlib import contextmanager
+from contextvars import ContextVar
 from urllib.parse import urlparse
 
 import requests
-import urllib3
 from requests.adapters import HTTPAdapter
-from urllib3.exceptions import InsecureRequestWarning
 from urllib3.util.retry import Retry
 
 
@@ -17,13 +17,12 @@ REQUEST_HEADERS = {
     "Upgrade-Insecure-Requests": "1",
 }
 
-urllib3.disable_warnings(InsecureRequestWarning)
-
 RETRY_POLICY = Retry(
     total=1,
     connect=0,
     read=1,
     status=1,
+    raise_on_status=False,
     backoff_factor=0.5,
     status_forcelist=[429, 500, 502, 503, 504],
     allowed_methods=["GET"],
@@ -73,11 +72,55 @@ def build_request_options(scraper_config=None):
     return options
 
 
+_host_sessions = ContextVar("host_sessions", default=None)
+
+
+class SourceSession(requests.Session):
+    """Only share identical successful list GETs during one host's work."""
+
+    def __init__(self, shared_urls):
+        super().__init__()
+        self.shared_urls = shared_urls
+        self.pages = {}
+
+    def get(self, url, **kwargs):
+        if url not in self.shared_urls or kwargs.get("params"):
+            return super().get(url, **kwargs)
+        key = (url, tuple(sorted(kwargs.get("headers", {}).items())))
+        if key not in self.pages:
+            response = super().get(url, **kwargs)
+            if response.status_code == 200:
+                self.pages[key] = response
+            return response
+        return self.pages[key]
+
+
+@contextmanager
+def host_sessions(shared_urls):
+    sessions = {}
+    token = _host_sessions.set((sessions, shared_urls))
+    try:
+        yield
+    finally:
+        _host_sessions.reset(token)
+        for session in sessions.values():
+            session.close()
+
+
 def create_request_session(url, scraper_config=None):
-    session = requests.Session()
     parsed_url = urlparse(url)
     origin = f"{parsed_url.scheme}://{parsed_url.netloc}"
     certificate_sha256 = (scraper_config or {}).get("tls_certificate_sha256")
+    key = (origin, certificate_sha256, (scraper_config or {}).get("verify_ssl", True))
+    scope = _host_sessions.get()
+    if scope is not None:
+        sessions, shared_urls = scope
+        if key in sessions:
+            return sessions[key]
+        session = SourceSession(shared_urls)
+        sessions[key] = session
+    else:
+        session = requests.Session()
     if certificate_sha256:
         session.mount(
             origin,

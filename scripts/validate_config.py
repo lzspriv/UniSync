@@ -2,6 +2,8 @@ import json
 import sys
 from pathlib import Path
 
+import soupsieve
+
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = ROOT / "src"
@@ -77,6 +79,7 @@ def validate_config():
     selector_presets = raw_config.get("selectorPresets", {})
     raw_categories = raw_config.get("categories", {})
     schema = raw_config.get("schema", [])
+    checked_selectors = set()
 
     try:
         category_urls, category_labels, resolved_categories = load_category_config(CONFIG_PATH)
@@ -112,6 +115,20 @@ def validate_config():
             errors.append(f"{category_id}: selectorPreset '{preset_name}' did not resolve selectors.")
 
         parser_name = (resolved_selectors or {}).get("parser")
+        if (resolved_selectors or {}).get("verify_ssl") is False:
+            errors.append(f"{category_id}: disabling certificate verification is not permitted.")
+        empty_selector = (resolved_selectors or {}).get("empty_selector")
+        if meta.get("allowEmpty") and not empty_selector and parser_name != "oia_next_data":
+            errors.append(f"{category_id}: allowEmpty requires a verifiable empty_selector.")
+        for field in ("article", "title", "title_link", "date", "pinned", "empty_selector"):
+            selector = (resolved_selectors or {}).get(field)
+            if not selector or selector in checked_selectors:
+                continue
+            checked_selectors.add(selector)
+            try:
+                soupsieve.compile(selector)
+            except soupsieve.SelectorSyntaxError as exc:
+                errors.append(f"{category_id}: invalid {field}: {exc}")
         if parser_name and parser_name not in SUPPORTED_PARSERS:
             errors.append(f"{category_id}: unsupported parser '{parser_name}'.")
 

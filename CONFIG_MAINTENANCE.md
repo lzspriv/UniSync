@@ -43,15 +43,15 @@ Python 的 config loader 會在爬蟲前自動展開 preset，所以 `src/main.p
 
 ## 設定驗證
 
-每次修改 `config/university-config.json` 後，commit 前請先執行：
+以下命令在啟用專案虛擬環境後執行。若分類 ID 有增刪，先用 `python scripts/sync_category_previews.py` 對齊項目，再執行：
 
 ```powershell
-C:\Users\lzspr\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe scripts\validate_config.py
+python scripts\validate_config.py
 ```
 
 驗證器會檢查：
 
-- `selectorPreset` 是否存在
+- `selectorPreset` 是否存在，主要 CSS 選擇器是否能編譯，是否禁止關閉 TLS 驗證
 - category 是否缺少 `url`、`label`、`owner`
 - schema 選單裡的 `value` 是否都有對應 category
 - 每個 category 是否都有 `category-previews.json` 預覽項目
@@ -65,12 +65,32 @@ GitHub Actions 在執行爬蟲前也會先跑這個驗證。
 需要確認所有來源仍能讀取時，可執行不連接 Supabase、不發通知、也不改預覽的健康檢查：
 
 ```powershell
-C:\Users\lzspr\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe scripts\check_all_sources.py --workers 4 --retry-empty 1 --output source-health-report.json
+python scripts\check_all_sources.py --category-id math_news --category-id ilo_news
+python scripts\check_all_sources.py --workers 3 --output source-health-report.json
 ```
 
-同網域的分類會循序爬取，不同網域最多同時檢查四個，以降低對校網的請求壓力。報告會列出每個分類的筆數、耗時與第一筆公告樣本。
+第一行是抽查，第二行是完整檢查，擇一即可。結束碼 1 代表存在異常，仍會寫出指定的檢查報告；讀取 `summary` 與 `results` 即可定位問題。需要重試時才加 `--retry-empty 1`，僅重試解析失敗、非預期空白、逾時和網路錯誤。
 
-已人工確認「頁面存在，但目前沒有公告」的分類可設定 `"allowEmpty": true`。健康檢查會將它列為 `expected_empty`；沒有這項設定卻突然回傳零筆的來源會列為 `unexpected_empty` 並讓指令失敗。請勿用 `allowEmpty` 掩蓋逾時、網站錯誤或 selector 失效。
+手動執行 UniSync Auto Scraper 時，在 `category_id` 填入分類 ID 可唯讀抽查，填 `all` 則唯讀檢查全部來源（不額外重試）。有任何異常時會顯示失敗，請看 Actions 摘要確認分類與原因。
+
+**留空會寫入正式資料庫。** 首次部署或來源遷移時可勾選 `silent`，同樣寫入公告和預覽，但略過所有通知（包含未知日期）。下輪只通知新發現的公告，不會補發靜默寫入的內容。Actions 若未讀到非空的 `source-health.json`，會自動靜默；成功提交後後續排程自動恢復。請勿隨意刪除該檔。本機需明確執行 `python src/main.py --silent` 才是靜默模式。
+
+正式同步與檢查共用同一個執行器。不同主機最多三組同時執行，調低負載時可用 `--workers 1` 或 `2` 檢查。同主機各分類循序開始，間隔至少 0.3 秒。單輪重複的成功列表 GET 可共用回應，但不同分頁參數仍獨立請求。結果依設定順序合併，保留原本跨分類公告的標題選擇與去重順序。
+
+## 來源健康
+
+| 狀態 | 判斷與處理 |
+| --- | --- |
+| `ok` | 有可用資料。仍需抽查發布日期、置頂與連結，未知日期不代表今天。 |
+| `expected_empty` | 已允許空白，且找到經人工核對的空列表標記，或對應 API 明確提供空清單。預覽可清空。 |
+| `unexpected_empty`、`parse_error`、`invalid` | 不預期空白、解析失敗或欄位不完整。核對原頁、選擇器和 API 結構。 |
+| `http_error`、`timeout`、`network_error`、`tls_error`、`error` | HTTP、逾時、網路、憑證或其他異常。核對官方網址及執行環境，勿關閉驗證或將失敗改為允許空白。 |
+
+HTML 來源必須同時符合 `allowEmpty: true` 與 `selectors.empty_selector` 才能視為正常空白。例如師培活動看板需確認列表表頭存在且對應內容區為空。不可用整個頁面或單純找不到公告作為空白證據。國際事務處 JSON 需有明確的 `highlights: []`；缺少欄位是解析失敗。新增專用解析器時，請回傳有效公告、明確空白或具體錯誤，並補上缺少結構的反例。
+
+完整同步產生 `source-health.json`，以分類 ID 紀錄本輪狀態、原因、筆數、`checked_at`、`last_success`（均為 UTC）和 `consecutive_failures`。初次失敗且無歷史時，最後成功時間為 null。成功取得資料或確認空白會重設連續失敗次數。唯讀檢查不更新這份歷史；排程取消或提交失敗也不會把該輪狀態帶到下次 runner。
+
+Actions 摘要包含異常 ID、原因、最後成功時間、失敗次數、沿用預覽數與各階段耗時。分類累計耗時會重疊，請使用「擷取與合併」看實際經過時間。健康檔含時間戳，因此即使預覽未變，成功排程也可能產生新提交。
 
 ## 預覽快取
 
@@ -84,8 +104,8 @@ C:\Users\lzspr\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\p
 
 1. 新增或調整分類時，先找是否已有合適的 `selectorPreset`。
 2. 若沒有合適 preset，再寫 inline `selectors`。
-3. 跑 `scripts\validate_config.py`。
-4. 必要時重建相關分類的 preview。
+3. 增刪分類後先同步預覽項目，再跑 `python scripts/validate_config.py` 與 `python -m pytest -q tests`。
+4. 用 `check_all_sources.py --category-id 分類ID` 抽查。確認後才用 `python scripts/refresh_category_previews.py --category-id 分類ID` 更新目標預覽。
 5. 分開 commit：設定結構、預覽快取、UI 或 scraper 行為盡量不要混在同一個 commit。
 
 ## Supabase 欄位維護
@@ -116,7 +136,7 @@ RPC 內部仍需保留 `auth.uid() = p_user_id` 檢查，避免使用者用別�
 ```powershell
 $env:TELEGRAM_BOT_TOKEN="你的 Bot Token"
 $env:TELEGRAM_CHAT_ID="你的 Chat ID"
-C:\Users\lzspr\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe scripts\test_telegram_notification.py
+python scripts\test_telegram_notification.py
 ```
 
 腳本只會在 log 顯示成功或 HTTP 狀態碼，不會輸出 Bot Token。

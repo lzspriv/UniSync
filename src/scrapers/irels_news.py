@@ -6,6 +6,7 @@ from bs4 import BeautifulSoup
 
 from date_utils import UNKNOWN_DATE
 from scraper_http import REQUEST_HEADERS, create_request_session
+from source_health import EmptyResult, exception_result, http_failure
 from scraper_parsing import clean_html_text, normalize_whitespace, parse_taiwan_date
 
 
@@ -85,14 +86,13 @@ def fetch_irels_news_announcements(url, category_name, scraper_config):
             )
             page_response.encoding = "utf-8"
             if page_response.status_code != 200:
-                print(f"⚠️ 無法讀取 {category_name}: {page_response.status_code}")
-                return []
+                return http_failure(page_response.status_code)
 
             page_soup = BeautifulSoup(page_response.text, "html.parser")
             news_script = page_soup.select_one('script[src*="news"]')
             if not news_script or not news_script.get("src"):
                 print(f"⚠️ 找不到 {category_name} 的 news script")
-                return []
+                return EmptyResult("parse_error", "找不到預期的資料結構")
             script_url = urljoin(url, news_script.get("src"))
 
         response = create_request_session(script_url).get(
@@ -103,8 +103,7 @@ def fetch_irels_news_announcements(url, category_name, scraper_config):
         response.encoding = "utf-8"
 
         if response.status_code != 200:
-            print(f"⚠️ 無法讀取 {category_name}: {response.status_code}")
-            return []
+            return http_failure(response.status_code)
 
         pattern = re.compile(
             r'\{\s*date:\s*"(?P<date>[^"]+)"\s*,\s*'
@@ -143,7 +142,8 @@ def fetch_irels_news_announcements(url, category_name, scraper_config):
                 except ValueError:
                     pass
 
+        if not all_news:
+            return EmptyResult("parse_error", "未解析出有效公告")
         return all_news[:5] if len(recent_news) < 5 else recent_news
     except Exception as error:
-        print(f"❌ 爬取 {category_name} 時發生異常: {error}")
-        return []
+        return exception_result(error)

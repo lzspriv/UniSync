@@ -36,6 +36,34 @@ class NotificationFreshnessTests(unittest.TestCase):
 
     @patch("main.notify_announcement_once")
     @patch("main.upsert_announcement_for_categories")
+    @patch("main.announcement_exists", side_effect=[False, False, False, True, True, True, False])
+    @patch("main.prefetch_existing", return_value={})
+    def test_silent_sync_seeds_without_sending_or_replaying(
+        self, _prefetch, _exists, upsert, notify
+    ):
+        client = Mock()
+        labels = {"news": "最新消息"}
+        pending = {}
+        for index, published in enumerate((date.today().isoformat(), "未知日期", "2020-01-01")):
+            url = f"https://example.edu.tw/{index}"
+            pending[url] = {
+                "item": {"url": url, "title": "公告", "date": published},
+                "categories": {"news"},
+            }
+        self.assertEqual(process_pending_announcements(client, pending, labels, silent=True), 0)
+        self.assertEqual(upsert.call_count, 3)
+        notify.assert_not_called()
+
+        url = "https://example.edu.tw/new"
+        item = {"url": url, "title": "下輪新公告", "date": date.today().isoformat()}
+        pending[url] = {"item": item, "categories": {"news"}}
+        notify.return_value = 1
+        self.assertEqual(process_pending_announcements(client, pending, labels), 1)
+        self.assertEqual(upsert.call_count, 4)
+        notify.assert_called_once_with(client, item, ["news"], labels)
+
+    @patch("main.notify_announcement_once")
+    @patch("main.upsert_announcement_for_categories")
     @patch("main.announcement_exists", return_value=False)
     def test_old_announcements_are_backfilled_without_notification(
         self,

@@ -5,6 +5,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
 from scraper_http import REQUEST_HEADERS, create_request_session
+from source_health import EmptyResult, exception_result, http_failure
 from scraper_parsing import normalize_whitespace, parse_taiwan_date
 
 
@@ -14,8 +15,7 @@ def fetch_eshc_announcements(url, category_name, scraper_config):
         response.encoding = "utf-8"
 
         if response.status_code != 200:
-            print(f"⚠️ 無法讀取 {category_name}: {response.status_code}")
-            return []
+            return http_failure(response.status_code)
 
         soup = BeautifulSoup(response.text, "html.parser")
         all_news = []
@@ -64,7 +64,8 @@ def fetch_eshc_announcements(url, category_name, scraper_config):
                 except ValueError:
                     pass
 
+        if not all_news:
+            return EmptyResult("parse_error", "未解析出有效公告")
         return all_news[:5] if len(recent_news) < 5 else recent_news
     except Exception as error:
-        print(f"❌ 爬取 {category_name} 時發生錯誤: {error}")
-        return []
+        return exception_result(error)

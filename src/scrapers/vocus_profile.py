@@ -5,6 +5,7 @@ from urllib.parse import urljoin
 from bs4 import BeautifulSoup
 
 from scraper_http import build_request_options, create_request_session
+from source_health import EmptyResult, exception_result, http_failure
 from scraper_parsing import normalize_whitespace, parse_taiwan_date
 
 
@@ -28,13 +29,12 @@ def fetch_vocus_profile_announcements(url, category_name, scraper_config):
         )
         response.encoding = "utf-8"
         if response.status_code != 200:
-            print(f"⚠️ 無法讀取 {category_name}: {response.status_code}")
-            return []
+            return http_failure(response.status_code)
 
         soup = BeautifulSoup(response.text, "html.parser")
         next_data_tag = soup.select_one("#__NEXT_DATA__")
         if not next_data_tag:
-            return []
+            return EmptyResult("parse_error", "找不到預期的資料結構")
 
         payload = json.loads(next_data_tag.string or "{}")
         entries = []
@@ -77,7 +77,8 @@ def fetch_vocus_profile_announcements(url, category_name, scraper_config):
             if is_recent:
                 recent_news.append(news_item)
 
+        if not all_news:
+            return EmptyResult("parse_error", "未解析出有效公告")
         return all_news[:5] if len(recent_news) < 5 else recent_news
     except Exception as error:
-        print(f"❌ 爬取 {category_name} 時發生異常: {error}")
-        return []
+        return exception_result(error)

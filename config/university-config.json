@@ -4,7 +4,8 @@
       "article": "#blog-entries article, .gdlr-core-blog-grid, .gdlr-core-blog-full, .gdlr-core-blog-list, li.wp-block-post, article",
       "title_link": ".blog-entry-title.entry-title a, .gdlr-core-blog-title a, .wp-block-post-title a, h2.entry-title a, h3.entry-title a, .entry-title a",
       "date": ".meta-date, .gdlr-core-blog-info-date a, .wp-block-post-date time, time, .entry-date, .posted-on",
-      "pinned": ".sticky"
+      "pinned": ".sticky",
+      "empty_selector": ".page-content p:-soup-contains(\"There aren't any posts currently published in this category.\")"
     },
     "management_card": {
       "parser": "mgt_card",
@@ -14,7 +15,8 @@
     "article_list_row_date": {
       "parser": "row_date_link",
       "article": "ul.article-list > li",
-      "title_link": "a[href]"
+      "title_link": "a[href]",
+      "empty_selector": ".content-wrap .alert:-soup-contains(\"查無資料\")"
     },
     "management_table": {
       "article": "table tbody tr",
@@ -37,7 +39,8 @@
       "article": "tr",
       "title_link": "td:nth-of-type(2) a[href*=\"Sn=\"]",
       "date": "td:nth-of-type(3)",
-      "pinned": ".label-top"
+      "pinned": ".label-top",
+      "empty_selector": "#ContentPlaceContent_ContentConentA table:has(thead) tbody:empty"
     },
     "wp_block_posts": {
       "article": "li.wp-block-post",
@@ -112,6 +115,19 @@
       "summary": ".font_con",
       "date": ".square_date"
     },
+    "gismee_cards": {
+      "article": ".i-annc__list .i-annc__item",
+      "title_link": "a.i-annc__item_inner[href]",
+      "title": ".i-annc__entry-title .i-annc__title",
+      "date": ".i-annc__postdate",
+      "pinned": ".status-top"
+    },
+    "gipa_undergraduate": {
+      "article": "article.post:is(:not(:has(.meta-cat a:-soup-contains(\"碩士班\"))), :has(.meta-cat a:-soup-contains(\"學士班\")))",
+      "title_link": ".blog-entry-title.entry-title a",
+      "date": ".meta-date",
+      "pinned": ".sticky"
+    },
     "gismee_table": {
       "article": ".i-annc__table tbody tr",
       "title_link": ".i-annc__content .i-annc__title",
@@ -165,7 +181,8 @@
       "article": "#ContentPlaceHolder1_SPAN_NEWS_LIST .rwd-tbody > .rwd-tr",
       "title_link": ".rwd-td:nth-of-type(3) a[href]",
       "date": ".rwd-td:nth-of-type(2)",
-      "pinned": ".label-primary"
+      "pinned": ".label-primary",
+      "empty_selector": "#ContentPlaceHolder1_SPAN_NEWS_LIST .rwd-thead + .rwd-tbody:empty"
     },
     "sce_news_table": {
       "article": "table.table tr",
@@ -175,7 +192,8 @@
     "mtc_article_list": {
       "article": ".article-list",
       "title_link": ".article-text h3 a[href]",
-      "date": ".article-text .date"
+      "date": ".article-text .date",
+      "empty_selector": ".sideright-content #nodata"
     },
     "rcemi_article_box": {
       "parser": "rcemi_article_box",
@@ -228,8 +246,7 @@
     "ilo_news_list": {
       "article": ".list li",
       "title_link": "a[href]",
-      "date": ".date",
-      "tls_certificate_sha256": "07834ff4037dbf14730b7eacb5508f1234430f93b5e047b890ae08cee35fadc2"
+      "date": ".date"
     },
     "oia_next_data": {
       "parser": "oia_next_data"
@@ -523,25 +540,37 @@
       "allowEmpty": true,
       "label": "學術演講",
       "owner": "海洋環境科技研究所",
-      "url": "https://www.mest.ntnu.edu.tw/index.php/category/uncategorized/2/"
+      "url": "https://www.mest.ntnu.edu.tw/index.php/category/uncategorized/2/",
+      "selectors": {
+        "empty_selector": ".page-content p:-soup-contains(\"There aren't any posts currently published in this category.\")"
+      }
     },
     "mest_recruitment": {
       "allowEmpty": true,
       "label": "徵才公告",
       "owner": "海洋環境科技研究所",
-      "url": "https://www.mest.ntnu.edu.tw/index.php/category/uncategorized/3/"
+      "url": "https://www.mest.ntnu.edu.tw/index.php/category/uncategorized/3/",
+      "selectors": {
+        "empty_selector": ".page-content p:-soup-contains(\"There aren't any posts currently published in this category.\")"
+      }
     },
     "mest_admission": {
       "allowEmpty": true,
       "label": "招生公告",
       "owner": "海洋環境科技研究所",
-      "url": "https://www.mest.ntnu.edu.tw/index.php/category/uncategorized/4/"
+      "url": "https://www.mest.ntnu.edu.tw/index.php/category/uncategorized/4/",
+      "selectors": {
+        "empty_selector": ".page-content p:-soup-contains(\"There aren't any posts currently published in this category.\")"
+      }
     },
     "mest_scholarship": {
       "allowEmpty": true,
       "label": "獎學金",
       "owner": "海洋環境科技研究所",
-      "url": "https://www.mest.ntnu.edu.tw/index.php/category/uncategorized/5/"
+      "url": "https://www.mest.ntnu.edu.tw/index.php/category/uncategorized/5/",
+      "selectors": {
+        "empty_selector": ".page-content p:-soup-contains(\"There aren't any posts currently published in this category.\")"
+      }
     },
     "gise_news": {
       "label": "最新消息",
@@ -582,13 +611,13 @@
       "label": "最新消息",
       "owner": "永續管理與環境教育研究所",
       "url": "https://www.gismee.ntnu.edu.tw/zh_tw/news",
-      "selectorPreset": "gismee_table"
+      "selectorPreset": "gismee_cards"
     },
     "gismee_affairs": {
       "label": "所務訊息公告",
       "owner": "永續管理與環境教育研究所",
       "url": "https://www.gismee.ntnu.edu.tw/zh_tw/news/menu2_2",
-      "selectorPreset": "gismee_table"
+      "selectorPreset": "gismee_cards"
     },
     "gismee_admission": {
       "label": "招生資訊",
@@ -615,7 +644,10 @@
       "allowEmpty": true,
       "label": "課程公告",
       "owner": "生命科學專業學院",
-      "url": "https://www.sls.ntnu.edu.tw/index.php/category/uncategorized/4/"
+      "url": "https://www.sls.ntnu.edu.tw/index.php/category/uncategorized/4/",
+      "selectors": {
+        "empty_selector": ".page-content p:-soup-contains(\"There aren't any posts currently published in this category.\")"
+      }
     },
     "sls_recruitment": {
       "label": "徵才公告",
@@ -626,7 +658,10 @@
       "allowEmpty": true,
       "label": "獎學金公告",
       "owner": "生命科學專業學院",
-      "url": "https://www.sls.ntnu.edu.tw/index.php/category/uncategorized/5-1/"
+      "url": "https://www.sls.ntnu.edu.tw/index.php/category/uncategorized/5-1/",
+      "selectors": {
+        "empty_selector": ".page-content p:-soup-contains(\"There aren't any posts currently published in this category.\")"
+      }
     },
     "biol_news": {
       "label": "最新消息",
@@ -647,7 +682,10 @@
       "allowEmpty": true,
       "label": "課程公告",
       "owner": "生命科學系",
-      "url": "https://www.biol.ntnu.edu.tw/index.php/category/uncategorized/4/"
+      "url": "https://www.biol.ntnu.edu.tw/index.php/category/uncategorized/4/",
+      "selectors": {
+        "empty_selector": ".page-content p:-soup-contains(\"There aren't any posts currently published in this category.\")"
+      }
     },
     "biol_recruitment": {
       "label": "徵才公告",
@@ -1209,7 +1247,6 @@
       "selectorPreset": "cve_table_row_date"
     },
     "cve_competition": {
-      "allowEmpty": true,
       "label": "競賽活動",
       "owner": "公民教育與活動領導學系",
       "url": "https://cve.ntnu.edu.tw/cve/include/index.php?Page=A-2&Cate01=%E7%AB%B6%E8%B3%BD%E6%B4%BB%E5%8B%95",
@@ -1272,13 +1309,8 @@
     "tpicoe_news": {
       "label": "最新消息",
       "owner": "教育學院學士班",
-      "url": "https://www.tpicoe.ntnu.edu.tw/news/103",
-      "selectors": {
-        "parser": "row_date_link",
-        "article": "tr",
-        "title_link": "a[href*='/details/']",
-        "date": "tr"
-      }
+      "url": "https://www.geti.ntnu.edu.tw/index.php/category/uncategorized/",
+      "selectorPreset": "wordpress_broad"
     },
     "girg_news": {
       "label": "最新消息",
@@ -2603,25 +2635,25 @@
     "csremba_news": {
       "label": "最新消息",
       "owner": "樂活產業高階經理人企業管理碩士在職專班(LOHAS-EMBA)",
-      "url": "https://www.csremba.ntnu.edu.tw/index.php/category/2020112601/",
+      "url": "https://www.csremba.ntnu.edu.tw/index.php/category/news-zh/",
       "selectorPreset": "wordpress_broad"
     },
     "csremba_announcements": {
       "label": "最新公告",
       "owner": "樂活產業高階經理人企業管理碩士在職專班(LOHAS-EMBA)",
-      "url": "https://www.csremba.ntnu.edu.tw/index.php/category/2020112601/2021112602/",
+      "url": "https://www.csremba.ntnu.edu.tw/index.php/category/news-zh/latest-zh/",
       "selectorPreset": "wordpress_broad"
     },
     "csremba_honor": {
       "label": "師生榮耀",
       "owner": "樂活產業高階經理人企業管理碩士在職專班(LOHAS-EMBA)",
-      "url": "https://www.csremba.ntnu.edu.tw/index.php/category/2020112601/20210722/",
+      "url": "https://www.csremba.ntnu.edu.tw/index.php/category/news-zh/honor-zh/",
       "selectorPreset": "wordpress_broad"
     },
     "csremba_events": {
       "label": "活動剪輯",
       "owner": "樂活產業高階經理人企業管理碩士在職專班(LOHAS-EMBA)",
-      "url": "https://www.csremba.ntnu.edu.tw/index.php/category/2020112601/20210311/",
+      "url": "https://www.csremba.ntnu.edu.tw/index.php/category/news-zh/activity-zh/",
       "selectorPreset": "wordpress_broad"
     },
     "pe_news": {
@@ -2815,44 +2847,44 @@
     "bdppa_news": {
       "label": "最新消息",
       "owner": "表演藝術學士學位學程",
-      "url": "https://www.bdppa.ntnu.edu.tw/index.php/category/1/",
-      "selectorPreset": "wordpress_broad"
+      "url": "https://www.gipa.ntnu.edu.tw/index.php/category/1/",
+      "selectorPreset": "gipa_undergraduate"
     },
     "bdppa_affairs": {
       "label": "學程公告",
       "owner": "表演藝術學士學位學程",
-      "url": "https://www.bdppa.ntnu.edu.tw/index.php/category/1/2/",
-      "selectorPreset": "wordpress_broad"
+      "url": "https://www.gipa.ntnu.edu.tw/index.php/category/1/2/",
+      "selectorPreset": "gipa_undergraduate"
     },
     "bdppa_recruitment": {
       "label": "徵才公告",
       "owner": "表演藝術學士學位學程",
-      "url": "https://www.bdppa.ntnu.edu.tw/index.php/category/1/2-1/",
-      "selectorPreset": "wordpress_broad"
+      "url": "https://www.gipa.ntnu.edu.tw/index.php/category/1/2-1/",
+      "selectorPreset": "gipa_undergraduate"
     },
     "bdppa_admission": {
       "label": "招生訊息",
       "owner": "表演藝術學士學位學程",
-      "url": "https://www.bdppa.ntnu.edu.tw/index.php/category/1/5/",
-      "selectorPreset": "wordpress_broad"
+      "url": "https://www.gipa.ntnu.edu.tw/index.php/category/1/5/",
+      "selectorPreset": "gipa_undergraduate"
     },
     "bdppa_academic": {
       "label": "學術活動",
       "owner": "表演藝術學士學位學程",
-      "url": "https://www.bdppa.ntnu.edu.tw/index.php/category/1/3/",
-      "selectorPreset": "wordpress_broad"
+      "url": "https://www.gipa.ntnu.edu.tw/index.php/category/1/3/",
+      "selectorPreset": "gipa_undergraduate"
     },
     "bdppa_performance": {
       "label": "演出活動",
       "owner": "表演藝術學士學位學程",
-      "url": "https://www.bdppa.ntnu.edu.tw/index.php/category/1/4/",
-      "selectorPreset": "wordpress_broad"
+      "url": "https://www.gipa.ntnu.edu.tw/index.php/category/1/4/",
+      "selectorPreset": "gipa_undergraduate"
     },
     "bdppa_scholarship": {
       "label": "獎助學金",
       "owner": "表演藝術學士學位學程",
-      "url": "https://www.bdppa.ntnu.edu.tw/index.php/category/1/6/",
-      "selectorPreset": "wordpress_broad"
+      "url": "https://www.gipa.ntnu.edu.tw/index.php/category/1/8/",
+      "selectorPreset": "gipa_undergraduate"
     },
     "gipa_news": {
       "label": "最新消息",
@@ -2875,7 +2907,7 @@
     "gipa_recruitment": {
       "label": "徵才公告",
       "owner": "表演藝術研究所",
-      "url": "https://www.gipa.ntnu.edu.tw/index.php/category/17/",
+      "url": "https://www.gipa.ntnu.edu.tw/index.php/category/1/2-1/",
       "selectorPreset": "wordpress_broad"
     },
     "gipa_admission": {
@@ -3045,7 +3077,8 @@
       "label": "學程公告",
       "owner": "全球研究全英語學士學位學程",
       "url": "https://www.pgs.ntnu.edu.tw/index.php/zh/category/uncategorized/board-zh-zh/",
-      "selectorPreset": "wordpress_broad"
+      "selectorPreset": "wordpress_broad",
+      "allowEmpty": true
     },
     "pgs_admission": {
       "label": "招生公告",
@@ -3122,7 +3155,7 @@
     "giect_news": {
       "label": "最新消息",
       "owner": "歐洲文化與觀光研究所",
-      "url": "https://www.giect.ntnu.edu.tw/index.php/category/uncategorized/",
+      "url": "https://www.giect.ntnu.edu.tw/index.php/news/",
       "selectorPreset": "wordpress_broad"
     },
     "giect_academic": {
@@ -3366,8 +3399,12 @@
     "mba_internship": {
       "label": "學長姐實習經驗",
       "owner": "管理研究所",
-      "url": "https://www.mba.ntnu.edu.tw/學長姐實習經驗",
-      "selectorPreset": "management_card"
+      "url": "https://www.mba.ntnu.edu.tw/實習經驗談",
+      "selectors": {
+        "article": ".practice-list-box .practice-list",
+        "title_link": ".practice-list-text h3 a[href]",
+        "date": ".practice-list-date"
+      }
     },
     "gbs_news": {
       "label": "系所公告",
@@ -3783,7 +3820,8 @@
       "label": "師資培育課程組",
       "owner": "師資培育學院-活動看板",
       "url": "https://tecs.otecs.ntnu.edu.tw/page.aspx?t=act&g=187",
-      "selectorPreset": "tecs_rwd_table"
+      "selectorPreset": "tecs_rwd_table",
+      "allowEmpty": true
     },
     "tecs_act_practicum": {
       "label": "實習與地方輔導組",
@@ -3840,8 +3878,8 @@
     "itc_bulletin": {
       "label": "最新消息",
       "owner": "資訊中心",
-      "url": "https://www.itc.ntnu.edu.tw/index.php/bulletin_board/",
-      "selectorPreset": "wordpress_broad"
+      "url": "https://www.itc.ntnu.edu.tw/?cat=1",
+      "selectorPreset": "wp_block_posts"
     },
     "eshc_news": {
       "label": "最新消息",
@@ -4197,14 +4235,21 @@
       "label": "全人書院",
       "owner": "公館校區學務組",
       "url": "https://honorscollege.sa.ntnu.edu.tw/category/honorscollege/",
-      "selectorPreset": "ultimate_post_grid"
+      "selectorPreset": "ultimate_post_grid",
+      "allowEmpty": true,
+      "selectors": {
+        "empty_selector": ".page-content p:-soup-contains(\"找不到符合條件的內容\")"
+      }
     },
     "hsin_tien_blog": {
       "allowEmpty": true,
       "label": "最新消息",
       "owner": "社區諮商中心",
       "url": "https://www.hsin-tien.com/blogs/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF",
-      "selectorPreset": "shopify_blog_card"
+      "selectorPreset": "shopify_blog_card",
+      "selectors": {
+        "empty_selector": ".blog-posts .blog-posts-container:empty"
+      }
     },
     "hsin_tien_hot_premiere": {
       "label": "熱門首播",
@@ -4483,7 +4528,8 @@
         "parser": "table_row",
         "article": "#ContentPlaceContent_ContentConentA table tbody tr",
         "title_link": "td:nth-of-type(2) a[href]",
-        "date": "td:nth-of-type(3)"
+        "date": "td:nth-of-type(3)",
+        "empty_selector": "#ContentPlaceContent_ContentConentA table:has(thead) tbody:empty"
       }
     },
     "swfs_research": {
@@ -4495,7 +4541,8 @@
         "parser": "table_row",
         "article": "#ContentPlaceContent_ContentConentA table tbody tr",
         "title_link": "td:nth-of-type(2) a[href]",
-        "date": "td:nth-of-type(3)"
+        "date": "td:nth-of-type(3)",
+        "empty_selector": "#ContentPlaceContent_ContentConentA table:has(thead) tbody:empty"
       }
     },
     "rcitepc_news": {
@@ -4542,7 +4589,8 @@
         "article": ".news_ul a[href]",
         "title": ".news_title",
         "title_link": "a[href]",
-        "date": ".date"
+        "date": ".date",
+        "empty_selector": ".right_content:has(.news_ul) > div:-soup-contains(\"共 0 項\")"
       }
     },
     "tvc_projects": {
@@ -4913,8 +4961,7 @@
         "article": "#news_list .itembox a.item",
         "title": "h6",
         "title_link": "a[href]",
-        "date": ".time",
-        "verify_ssl": false
+        "date": ".time"
       }
     },
     "swfs_news": {
