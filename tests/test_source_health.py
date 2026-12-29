@@ -42,6 +42,13 @@ def test_error_types_do_not_leak_request_details(exception, expected):
     assert "private detail" not in result.error
 
 
+def test_expired_certificate_preserves_reason_without_private_details():
+    exc = http.SSLError("private detail: certificate has expired")
+    result = check_source(META, "測試", Mock(side_effect=exc))
+    assert result.status == "tls_error"
+    assert result.error == "憑證已過期"
+
+
 def test_failure_history_and_recovery(tmp_path, monkeypatch):
     path = tmp_path / "health.json"
     summary = tmp_path / "summary.md"

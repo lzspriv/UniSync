@@ -44,7 +44,15 @@ def http_failure(code):
 def exception_result(exc):
     # Never store arbitrary exception text, response bodies or query strings in reports.
     if isinstance(exc, http.SSLError):
-        reason = "憑證指紋不符" if "Fingerprints did not match" in str(exc) else "TLS 驗證失敗"
+        reason = "TLS 驗證失敗"
+        for marker, description in (
+            ("Fingerprints did not match", "憑證指紋不符"),
+            ("certificate has expired", "憑證已過期"),
+            ("unable to get local issuer certificate", "無法驗證簽發者"),
+        ):
+            if marker in str(exc):
+                reason = description
+                break
         return EmptyResult("tls_error", reason)
     if isinstance(exc, http.Timeout):
         status = "timeout"

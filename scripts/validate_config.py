@@ -115,6 +115,8 @@ def validate_config():
             errors.append(f"{category_id}: selectorPreset '{preset_name}' did not resolve selectors.")
 
         parser_name = (resolved_selectors or {}).get("parser")
+        if (resolved_selectors or {}).get("verify_ssl") is False:
+            errors.append(f"{category_id}: disabling certificate verification is not permitted.")
         empty_selector = (resolved_selectors or {}).get("empty_selector")
         if meta.get("allowEmpty") and not empty_selector and parser_name != "oia_next_data":
             errors.append(f"{category_id}: allowEmpty requires a verifiable empty_selector.")

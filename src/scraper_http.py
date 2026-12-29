@@ -4,9 +4,7 @@ from contextvars import ContextVar
 from urllib.parse import urlparse
 
 import requests
-import urllib3
 from requests.adapters import HTTPAdapter
-from urllib3.exceptions import InsecureRequestWarning
 from urllib3.util.retry import Retry
 
 
@@ -18,8 +16,6 @@ REQUEST_HEADERS = {
     "Pragma": "no-cache",
     "Upgrade-Insecure-Requests": "1",
 }
-
-urllib3.disable_warnings(InsecureRequestWarning)
 
 RETRY_POLICY = Retry(
     total=1,

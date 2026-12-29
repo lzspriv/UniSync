@@ -4961,8 +4961,7 @@
         "article": "#news_list .itembox a.item",
         "title": "h6",
         "title_link": "a[href]",
-        "date": ".time",
-        "verify_ssl": false
+        "date": ".time"
       }
     },
     "swfs_news": {
