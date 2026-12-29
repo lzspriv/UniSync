@@ -69,7 +69,9 @@ python scripts\check_all_sources.py --category-id math_news --category-id ilo_ne
 python scripts\check_all_sources.py --workers 3 --output source-health-report.json
 ```
 
-第一行是抽查，第二行是完整檢查，擇一即可。結束碼 1 代表存在異常，仍會寫出指定的檢查報告；讀取 `summary` 與 `results` 即可定位問題。需要重試時才加 `--retry-empty 1`，僅重試解析失敗、非預期空白、逾時和網路錯誤。手動執行 Actions 請填非空的 `category_id`，留空會進入正式同步。
+第一行是抽查，第二行是完整檢查，擇一即可。結束碼 1 代表存在異常，仍會寫出指定的檢查報告；讀取 `summary` 與 `results` 即可定位問題。需要重試時才加 `--retry-empty 1`，僅重試解析失敗、非預期空白、逾時和網路錯誤。
+
+手動執行 UniSync Auto Scraper 時，在 `category_id` 填入分類 ID 可唯讀抽查，填 `all` 則唯讀檢查全部來源（不額外重試）。有任何異常時會顯示失敗，請看 Actions 摘要確認分類與原因。**留空會進入正式同步，可能實際發送通知。**
 
 正式同步與檢查共用同一個執行器。不同主機最多三組同時執行，調低負載時可用 `--workers 1` 或 `2` 檢查。同主機各分類循序開始，間隔至少 0.3 秒。單輪重複的成功列表 GET 可共用回應，但不同分頁參數仍獨立請求。結果依設定順序合併，保留原本跨分類公告的標題選擇與去重順序。
 

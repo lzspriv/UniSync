@@ -160,7 +160,7 @@ python src\main.py
 
 - 設定每小時整點排程，工作上限 45 分鐘。
 - 執行 `scripts/validate_config.py`。
-- 手動輸入非空的 `category_id` 只檢查該分類，不寫入或發送。留空或定時執行則會執行正式的 `python src/main.py`。
+- 手動輸入 `category_id` 只檢查該分類，填 `all` 唯讀檢查全部來源。留空或定時執行則會執行正式的 `python src/main.py`。
 - 摘要列出來源健康、失敗詳情及耗時。完整同步成功後自動提交有變動的預覽與健康紀錄。
 - 預覽快取 commit 使用 `[skip ci]`，避免更新快取又再次觸發 CI。
 

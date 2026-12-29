@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       category_id:
-        description: 'Optional category ID for a read-only source health check'
+        description: '唯讀檢查請填分類 ID 或 all（全部）；留空會執行正式同步與通知'
         required: false
         type: string
 
@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: unisync-auto-scraper
+  group: ${{ inputs.category_id != '' && 'unisync-source-check' || 'unisync-auto-scraper' }}
   cancel-in-progress: false
 
 jobs:
@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v7
+        with:
+          persist-credentials: ${{ inputs.category_id == '' }}
 
       - name: Set up Python
         uses: actions/setup-python@v7
@@ -45,11 +47,16 @@ jobs:
       - name: Validate Config
         run: python scripts/validate_config.py
 
-      - name: Check Selected Source
+      - name: Check Sources (read only)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.category_id != '' }}
         env:
           CATEGORY_ID: ${{ inputs.category_id }}
-        run: python scripts/check_all_sources.py --category-id "$CATEGORY_ID" --workers 1 --retry-empty 1
+        run: |
+          if [ "$CATEGORY_ID" = "all" ]; then
+            python -u scripts/check_all_sources.py --workers 3
+          else
+            python -u scripts/check_all_sources.py --category-id "$CATEGORY_ID" --workers 1 --retry-empty 1
+          fi
 
       - name: Run UniSync Engine
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.category_id == '' }}
