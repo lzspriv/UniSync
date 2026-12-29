@@ -1,0 +1,35 @@
+name: UniSync Seven-Day Report
+
+on:
+  # 2027-01-05 23:47 Taipei, after the last hourly build has had time to finish.
+  schedule:
+    - cron: '47 15 5 1 *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  checks: read
+  contents: read
+
+jobs:
+  report:
+    if: github.repository == 'lzspriv/UniSync' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Cron has no year field. Only the January 2027 schedule should produce a report.
+      - name: Check observation year
+        id: window
+        run: echo "year=$(date -u +%Y)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v7
+        if: github.event_name == 'workflow_dispatch' || steps.window.outputs.year == '2027'
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Summarize scheduled runs
+        if: github.event_name == 'workflow_dispatch' || steps.window.outputs.year == '2027'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/observation_report.py
