@@ -11,8 +11,8 @@ from announcement_repository import announcement_exists, upsert_announcement_for
 from config_loader import load_category_config
 from notifier import notify_announcement_once
 from preview_writer import write_category_previews
-from scraper import fetch_university_announcements
-from source_health import check_source, report_health, update_health
+from source_runner import run_checks
+from source_health import report_health, update_health
 
 
 NOTIFICATION_MAX_AGE_DAYS = 10
@@ -36,20 +36,11 @@ def create_supabase_client():
 def collect_announcements(category_urls: dict, category_labels: dict, full_categories: dict):
     pending_by_url = {}
     category_previews = {category_id: [] for category_id in category_urls.keys()}
-    results = {}
-
-    for category_id, category_url in category_urls.items():
-        display_name = category_labels.get(category_id, category_id)
-        meta = full_categories.get(category_id, {})
-        print(f"🔎 [爬取] {display_name} ({category_id})")
-        result = check_source(meta, display_name, fetch_university_announcements)
-        results[category_id] = result
+    results = run_checks(list(category_urls), category_labels, full_categories)
+    for category_id, result in results.items():
         if not result.healthy:
-            print(f"[異常] {display_name} ({category_id})：{result.error}")
             continue
         news_items = result.items
-        elapsed_seconds = result.elapsed_seconds
-        print(f"⏱️ [完成] {display_name}：{len(news_items)} 筆，耗時 {elapsed_seconds:.2f}s")
         category_previews[category_id] = news_items[:5]
 
         for item in news_items:

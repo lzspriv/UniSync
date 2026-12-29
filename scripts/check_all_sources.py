@@ -1,8 +1,7 @@
 import argparse
 import json
 import sys
-from collections import Counter, defaultdict
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 from time import perf_counter
@@ -17,9 +16,9 @@ PREVIEW_PATH = ROOT / "category-previews.json"
 sys.path.insert(0, str(SRC_DIR))
 
 from config_loader import load_category_config  # noqa: E402
-from scraper import fetch_university_announcements  # noqa: E402
+from source_runner import DEFAULT_WORKERS, group_categories, run_checks  # noqa: E402
 from source_health import (  # noqa: E402
-    HEALTHY, check_source, classify_status, report_health, validate_items,
+    HEALTHY, classify_status, report_health, validate_items,
 )
 
 
@@ -32,14 +31,6 @@ def load_preview_counts(path=PREVIEW_PATH):
         category_id: len(preview.get("announcements", []))
         for category_id, preview in previews.items()
     }
-
-
-def group_categories(category_ids, categories):
-    grouped = defaultdict(list)
-    for category_id in category_ids:
-        host = urlparse(categories[category_id].get("url", "")).netloc.lower()
-        grouped[host].append(category_id)
-    return list(grouped.values())
 
 
 def result_row(category_id, result, labels, categories, preview_counts):
@@ -61,35 +52,13 @@ def result_row(category_id, result, labels, categories, preview_counts):
     }
 
 
-def check_group(category_ids, labels, categories):
-    return {
-        key: check_source(categories[key], labels[key], fetch_university_announcements)
-        for key in category_ids
-    }
-
-
 def parse_args():
     parser = argparse.ArgumentParser(description="Check configured announcement sources without DB writes.")
     parser.add_argument("--category-id", action="append", dest="category_ids")
-    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--workers", type=int, choices=range(1, DEFAULT_WORKERS + 1), default=DEFAULT_WORKERS)
     parser.add_argument("--retry-empty", type=int, default=0)
     parser.add_argument("--output", type=Path)
     return parser.parse_args()
-
-
-def run_checks(category_ids, labels, categories, workers):
-    results = {}
-    groups = group_categories(category_ids, categories)
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as executor:
-        futures = [executor.submit(check_group, group, labels, categories) for group in groups]
-        for future in as_completed(futures):
-            for key, result in future.result().items():
-                results[key] = result
-                if result.status != "ok":
-                    print(f"[{result.status.upper()}] {labels[key]} ({key}): {result.error}")
-                if len(results) % 50 == 0:
-                    print(f"Checked {len(results)}/{len(category_ids)} categories...")
-    return {key: results[key] for key in category_ids}
 
 
 def main():
