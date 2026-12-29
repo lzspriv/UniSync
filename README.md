@@ -160,7 +160,8 @@ python src\main.py
 
 - 設定每小時整點排程，工作上限 45 分鐘。
 - 執行 `scripts/validate_config.py`。
-- 手動輸入 `category_id` 只檢查該分類，填 `all` 唯讀檢查全部來源。留空或定時執行則會執行正式的 `python src/main.py`。
+- 手動輸入 `category_id` 只檢查該分類，填 `all` 唯讀檢查全部來源。留空或定時執行會寫入正式資料庫。
+- 第一次 Actions 同步（尚無 `source-health.json`）或手動勾選 `silent` 時會靜默寫入，不發送通知。首次成功提交健康紀錄後，後續排程正常通知。靜默期間寫入的公告不會補發。
 - 摘要列出來源健康、失敗詳情及耗時。完整同步成功後自動提交有變動的預覽與健康紀錄。
 - 預覽快取 commit 使用 `[skip ci]`，避免更新快取又再次觸發 CI。
 

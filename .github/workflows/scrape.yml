@@ -6,9 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       category_id:
-        description: '唯讀檢查請填分類 ID 或 all（全部）；留空會執行正式同步與通知'
+        description: '唯讀檢查請填分類 ID 或 all（全部）；留空會寫入正式資料庫'
         required: false
         type: string
+      silent:
+        description: '靜默同步（寫入公告與預覽，不發送通知）'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -63,7 +67,14 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
-        run: python src/main.py
+          SILENT: ${{ inputs.silent }}
+        run: |
+          # Only a completed sync publishes the first health snapshot.
+          if [ "$SILENT" = "true" ] || [ ! -s source-health.json ]; then
+            python src/main.py --silent
+          else
+            python src/main.py
+          fi
 
       - name: Commit Category Previews and Source Health
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.category_id == '' }}

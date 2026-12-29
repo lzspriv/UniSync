@@ -1,3 +1,4 @@
+import argparse
 import os
 import sys
 from datetime import date, datetime, timedelta, timezone
@@ -92,7 +93,9 @@ def should_notify_announcement(item: dict, today: date = None) -> bool:
     return published_date >= cutoff_date
 
 
-def process_pending_announcements(supabase_client, pending_by_url: dict, category_labels: dict, timings=None):
+def process_pending_announcements(
+    supabase_client, pending_by_url: dict, category_labels: dict, timings=None, *, silent=False
+):
     total_dispatched = 0
     existing_count = 0
     new_count = 0
@@ -126,6 +129,8 @@ def process_pending_announcements(supabase_client, pending_by_url: dict, categor
             continue
 
         new_count += 1
+        if silent:
+            continue
         print(f"✨ [新公告] {item['title']} ({', '.join(category_names)})")
 
         started = perf_counter()
@@ -141,13 +146,15 @@ def process_pending_announcements(supabase_client, pending_by_url: dict, categor
     return total_dispatched
 
 
-def run_sync():
+def run_sync(*, silent=False):
     configure_output_encoding()
     sync_started_at = perf_counter()
     category_urls, category_labels, full_categories = load_category_config()
     supabase_client = create_supabase_client()
 
     print("🚀 UniSync 開始同步...")
+    mode = "靜默同步（只寫入，不推播）" if silent else "正常同步"
+    print(f"執行模式：{mode}")
     started = perf_counter()
     pending_by_url, category_previews, results = collect_announcements(
         category_urls,
@@ -166,6 +173,7 @@ def run_sync():
         pending_by_url,
         category_labels,
         timings,
+        silent=silent,
     )
 
     allow_empty_category_ids = {
@@ -185,10 +193,12 @@ def run_sync():
     print(f"各階段耗時：{timing_summary}")
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
-            out.write(f"\n{timing_summary}。共 {total_dispatched} 次推播嘗試。\n")
+            out.write(f"\n{mode}：{timing_summary}。共 {total_dispatched} 次推播嘗試。\n")
     print(f"📄 預覽資料已寫入：{preview_path}")
     print(f"✅ 同步完成，共觸發 {total_dispatched} 次推播，總耗時 {sync_elapsed_seconds:.2f}s。")
 
 
 if __name__ == "__main__":
-    run_sync()
+    parser = argparse.ArgumentParser(description="同步公告至 Supabase 並更新預覽")
+    parser.add_argument("--silent", action="store_true", help="寫入公告但不發送任何通知")
+    run_sync(silent=parser.parse_args().silent)
