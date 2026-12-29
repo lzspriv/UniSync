@@ -74,36 +74,25 @@ function updateAuthUI(user) {
         setDashboardMetric('active-subscriptions-count', '--');
         setDashboardMetric('global-keyword-matches-count', '--');
         setDashboardMetric('global-keywords-count', '--');
-        // 清空所有勾勾
-        document.querySelectorAll('input[type="checkbox"]').forEach(cb => cb.checked = false);
+        const onlySelected = document.getElementById('menu-selected-only');
+        if (onlySelected) onlySelected.checked = false;
+        window.applyMenuFilter?.();
     }
 }
 
-/* --- 🛰️ 資料同步邏輯 --- */
-
-// 更新訂閱計數
-async function updateSubscriptionCount(userId) {
-    const countEl = document.getElementById('active-subscriptions-count');
-    if (!countEl) return;
-    
-    try {
-        const { count, error } = await _supabase
-            .from('user_subscriptions')
-            .select('*', { count: 'exact', head: true })
-            .eq('user_id', userId);
-        
-        if (error) throw error;
-        countEl.textContent = count || 0;
-    } catch (err) {
-        console.error('獲取訂閱數量失敗', err);
-        countEl.textContent = '--';
+// 認證及選單設定各自非同步載入，兩者皆就緒後才能儲存。
+let subscriptionSession = null;
+function restoreSubscriptions() {
+    if (!window.applyMenuSelection) return;
+    const selected = applyMenuSelection(subscriptionSession?.ids ?? new Set());
+    if (subscriptionSession?.ids) {
+        setDashboardMetric('active-subscriptions-count', selected.size);
     }
 }
+window.addEventListener('menu:ready', restoreSubscriptions);
 
-// 從雲端載入使用者資料與訂閱
-async function syncUserData(userId) {
-    console.log("正在同步使用者資料...");
-
+async function syncUserData(state) {
+    const { userId } = state;
     // 1. 載入 Webhook 設定
     const { data: profile, error: profileError } = await _supabase
         .from('profiles')
@@ -111,6 +100,7 @@ async function syncUserData(userId) {
         .eq('id', userId)
         .single();
 
+    if (state !== subscriptionSession) return;
     if (profileError) console.error('載入 profile 時發生錯誤', profileError);
     if (profile) {
         authElements.discordInput.value = profile.discord_webhook || "";
@@ -124,35 +114,14 @@ async function syncUserData(userId) {
         .select('category_id')
         .eq('user_id', userId);
 
+    if (state !== subscriptionSession) return;
     if (subsError) {
         console.error('載入 subscriptions 時發生錯誤', subsError);
         return; // 沒辦法同步訂閱就跳出
     }
 
-    const subIds = (subs || []).map(s => s.category_id);
-
-    // 抓取所有的子項目勾勾並自動點亮
-    document.querySelectorAll('.child-checkbox').forEach(cb => {
-        cb.checked = subIds.includes(cb.value);
-    });
-
-    // 同步父層 checkbox 的勾選狀態，但不自動展開選單
-    document.querySelectorAll('.parent-checkbox').forEach(parentCb => {
-        // 嘗試取得該 parent 對應的容器（通常為 menu-row 的下一個 sibling）
-        const row = parentCb.closest('.menu-row');
-        if (!row) return;
-        const container = row.nextElementSibling; // 應該是 .collapsible-content
-        if (!container) return;
-
-        // 當前容器下是否有任何被勾選的 child-checkbox
-        const anyChildChecked = container.querySelectorAll('.child-checkbox:checked').length > 0;
-        parentCb.checked = anyChildChecked;
-    });
-
-    // 更新訂閱計數
-    await updateSubscriptionCount(userId);
-    window.updateMenuSelectedSummary?.();
-    window.applyMenuFilter?.();
+    state.ids = new Set((subs || []).map(row => row.category_id));
+    restoreSubscriptions();
 }
 
 /* --- 💾 儲存操作 --- */
@@ -179,102 +148,74 @@ authElements.saveProfileBtn.addEventListener('click', async () => {
     alert("通知設定已儲存 🚀");
 });
 
-// 儲存訂閱偏好[cite: 1]
+async function saveSubscriptionChanges(state, available, selected) {
+    const { userId } = state;
+    const { data, error } = await _supabase.from('user_subscriptions')
+        .select('category_id').eq('user_id', userId);
+    if (error) throw error;
+    if (state !== subscriptionSession) return;
+
+    const existing = new Set(data.map(row => row.category_id));
+    const additions = [...selected].filter(id => !existing.has(id));
+    const removals = [...existing].filter(id => available.has(id) && !selected.has(id));
+
+    // 先新增再移除，只改動當前選單中的分類。失敗時再按一次可接續未完成的差異。
+    if (additions.length) {
+        const { error } = await _supabase.from('user_subscriptions')
+            .insert(additions.map(category_id => ({ user_id: userId, category_id })));
+        if (error) throw error;
+    }
+    for (let i = 0; i < removals.length; i += 50) {
+        if (state !== subscriptionSession) return;
+        const { error } = await _supabase.from('user_subscriptions')
+            .delete().eq('user_id', userId).in('category_id', removals.slice(i, i + 50));
+        if (error) throw error;
+    }
+}
+
 authElements.updateSubBtn.addEventListener('click', async () => {
-    const { data: { session } } = await _supabase.auth.getSession();
-    if (!session) return alert("請先登入！");
-    authElements.updateSubBtn.disabled = true;
-    const prevText = authElements.updateSubBtn.innerText;
-    authElements.updateSubBtn.innerText = "同步中...";
+    const state = subscriptionSession;
+    if (!state) return alert('請先登入！');
+    const available = window.menuCategoryIds?.();
+    if (!state.ids || !available?.size) return alert('訂閱資料尚未載入，請稍後再試或重新整理。');
 
-    // 取得所有被勾選的子項目 value
-    const selected = Array.from(document.querySelectorAll('.child-checkbox:checked'))
-        .map(cb => cb.value);
-
-    // 先讀出舊的訂閱（以便於在必要時回滾）
-    const { data: existingSubs, error: existingError } = await _supabase
-        .from('user_subscriptions')
-        .select('category_id')
-        .eq('user_id', session.user.id);
-
-    if (existingError) {
-        console.error('讀取現有訂閱失敗', existingError);
-        authElements.updateSubBtn.disabled = false;
-        authElements.updateSubBtn.innerText = prevText;
-        return alert('讀取現有訂閱失敗，請稍後重試');
-    }
-
-    const prevData = (existingSubs || []).map(s => ({ user_id: session.user.id, category_id: s.category_id }));
-
-    // 刪除舊的
-    const { error: delError } = await _supabase.from('user_subscriptions').delete().eq('user_id', session.user.id);
-    if (delError) {
-        console.error('刪除舊訂閱失敗', delError);
-        authElements.updateSubBtn.disabled = false;
-        authElements.updateSubBtn.innerText = prevText;
-        return alert('更新失敗：無法刪除舊訂閱，請稍後再試');
-    }
-
-    // 若有新的要插入
-    if (selected.length > 0) {
-        const insertData = selected.map(val => ({
-            user_id: session.user.id,
-            category_id: val
+    const selected = menuCategoryIds(true);
+    const button = authElements.updateSubBtn;
+    const prevText = button.innerText;
+    button.disabled = true;
+    button.innerText = '同步中...';
+    try {
+        await saveSubscriptionChanges(state, available, selected);
+        if (state !== subscriptionSession) return;
+        state.ids = selected;
+        setDashboardMetric('active-subscriptions-count', selected.size);
+        window.dispatchEvent(new CustomEvent('subscriptions:updated', {
+            detail: { userId: state.userId, categoryIds: [...selected] }
         }));
-
-        const { data: inserted, error: insertError } = await _supabase.from('user_subscriptions').insert(insertData);
-        if (insertError) {
-            console.error('插入新訂閱失敗，嘗試回滾', insertError);
-            // 嘗試回滾至先前資料
-            if (prevData.length > 0) {
-                const { error: rollbackError } = await _supabase.from('user_subscriptions').insert(prevData);
-                if (rollbackError) {
-                    console.error('回滾失敗', rollbackError);
-                    authElements.updateSubBtn.disabled = false;
-                    authElements.updateSubBtn.innerText = prevText;
-                    return alert('更新訂閱失敗且回滾失敗，請聯絡管理員');
-                }
-            }
-            authElements.updateSubBtn.disabled = false;
-            authElements.updateSubBtn.innerText = prevText;
-            return alert('更新訂閱失敗，已回滾先前設定');
-        }
+        alert('訂閱偏好已更新 🔔');
+    } catch (error) {
+        if (state !== subscriptionSession) return;
+        console.error('同步訂閱失敗', error);
+        setDashboardMetric('active-subscriptions-count', '--');
+        alert('訂閱可能尚未全部同步，請再次更新訂閱偏好。');
+    } finally {
+        button.disabled = false;
+        button.innerText = prevText;
     }
-
-    authElements.updateSubBtn.disabled = false;
-    authElements.updateSubBtn.innerText = prevText;
-    
-    // 更新訂閱計數
-    await updateSubscriptionCount(session.user.id);
-    
-    window.dispatchEvent(new CustomEvent('subscriptions:updated', {
-        detail: {
-            userId: session.user.id,
-            categoryIds: selected
-        }
-    }));
-    alert("訂閱偏好已更新 🔔");
 });
 
 /* --- 🚀 初始化與事件綁定 --- */
 authElements.loginBtn.addEventListener('click', loginWithGoogle);
 authElements.logoutBtn.addEventListener('click', logout);
 
-// 監聽認證狀態改變[cite: 1]
-_supabase.auth.onAuthStateChange((event, session) => {
-    if (session) {
-        updateAuthUI(session.user);
-        syncUserData(session.user.id);
-    } else {
-        updateAuthUI(null);
-    }
-});
-
-// 初次載入頁面檢查 session[cite: 1]
-document.addEventListener('DOMContentLoaded', async () => {
-    const { data: { session } } = await _supabase.auth.getSession();
-    if (session) {
-        updateAuthUI(session.user);
-        syncUserData(session.user.id);
+_supabase.auth.onAuthStateChange((_event, session) => {
+    const user = session?.user;
+    if (user && subscriptionSession?.userId === user.id) return;
+    updateAuthUI(null);
+    subscriptionSession = user ? { userId: user.id, ids: null } : null;
+    restoreSubscriptions();
+    if (user) {
+        updateAuthUI(user);
+        syncUserData(subscriptionSession);
     }
 });
