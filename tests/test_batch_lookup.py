@@ -67,7 +67,7 @@ def test_bulk_hit_and_new_announcement_only_notify_for_new_item():
     assert set(times) == {"查重", "寫入", "通知"}
     assert [call.args for call in query.eq.call_args_list] == [("url", new), ("url", new + "/")]
     upsert.assert_called_once_with(client, pending[new]["item"], ["a", "b"], labels)
-    send.assert_called_once_with(client, pending[new]["item"], ["a", "b"], labels)
+    send.assert_called_once_with(client, pending[new]["item"], ["a", "b"], labels, report=None)
 
 
 def test_second_round_adds_missing_category_to_original_url_without_replay():

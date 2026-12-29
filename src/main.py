@@ -11,6 +11,7 @@ from announcement_identity import normalize_announcement_url
 from announcement_repository import find_announcement, prefetch_existing, upsert_announcement_for_categories
 from config_loader import load_category_config
 from date_utils import parse_published_at
+from delivery import DeliveryReport
 from notifier import notify_announcement_once
 from preview_writer import write_category_previews
 from source_runner import run_checks
@@ -91,7 +92,7 @@ def should_notify_announcement(item: dict, today: date = None) -> bool:
 
 
 def process_pending_announcements(
-    supabase_client, pending_by_url: dict, category_labels: dict, timings=None, *, silent=False
+    supabase_client, pending_by_url: dict, category_labels: dict, timings=None, *, silent=False, report=None
 ):
     total_dispatched = 0
     existing_count = 0
@@ -144,7 +145,9 @@ def process_pending_announcements(
         print(f"✨ [新公告] {item['title']} ({', '.join(category_names)})")
 
         started = perf_counter()
-        dispatched_count = notify_announcement_once(supabase_client, item, categories, category_labels)
+        dispatched_count = notify_announcement_once(
+            supabase_client, item, categories, category_labels, report=report
+        )
         timings["通知"] += perf_counter() - started
         total_dispatched += dispatched_count
 
@@ -179,12 +182,14 @@ def run_sync(*, silent=False):
     ])
     report_health(results, update_health(results))
 
+    report = DeliveryReport()
     total_dispatched = process_pending_announcements(
         supabase_client,
         pending_by_url,
         category_labels,
         timings,
         silent=silent,
+        report=report,
     )
 
     allow_empty_category_ids = {
@@ -202,9 +207,11 @@ def run_sync(*, silent=False):
     sync_elapsed_seconds = perf_counter() - sync_started_at
     timing_summary = "、".join(f"{name} {elapsed:.2f}s" for name, elapsed in timings.items())
     print(f"各階段耗時：{timing_summary}")
+    print(report.summary())
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
             out.write(f"\n{mode}：{timing_summary}。共 {total_dispatched} 次推播嘗試。\n")
+            out.write(f"\n{report.summary()}\n")
     print(f"📄 預覽資料已寫入：{preview_path}")
     print(f"✅ 同步完成，共觸發 {total_dispatched} 次推播，總耗時 {sync_elapsed_seconds:.2f}s。")
 

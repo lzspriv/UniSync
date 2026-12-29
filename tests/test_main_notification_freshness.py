@@ -69,7 +69,7 @@ class NotificationFreshnessTests(unittest.TestCase):
         notify.return_value = 1
         self.assertEqual(process_pending_announcements(client, pending, labels), 1)
         self.assertEqual(upsert.call_count, 4)
-        notify.assert_called_once_with(client, item, ["news"], labels)
+        notify.assert_called_once_with(client, item, ["news"], labels, report=None)
 
     @patch("main.notify_announcement_once")
     @patch("main.upsert_announcement_for_categories")
