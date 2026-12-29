@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 
 from date_utils import UNKNOWN_DATE
@@ -87,6 +88,10 @@ def write_category_previews(
         json.dump(preview_data, output_file, ensure_ascii=False, indent=2)
     temporary_path.replace(output_path)
 
+    summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary_path:
+        with open(summary_path, "a", encoding="utf-8") as summary:
+            summary.write(f"\n沿用舊預覽：{len(preserved_category_ids)} 個分類。\n")
     if preserved_category_ids:
         visible_ids = ", ".join(preserved_category_ids[:10])
         remaining_count = len(preserved_category_ids) - 10

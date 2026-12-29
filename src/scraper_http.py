@@ -24,6 +24,7 @@ RETRY_POLICY = Retry(
     connect=0,
     read=1,
     status=1,
+    raise_on_status=False,
     backoff_factor=0.5,
     status_forcelist=[429, 500, 502, 503, 504],
     allowed_methods=["GET"],

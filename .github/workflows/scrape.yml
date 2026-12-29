@@ -58,16 +58,16 @@ jobs:
           SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
         run: python src/main.py
 
-      - name: Commit Category Preview Updates
+      - name: Commit Category Previews and Source Health
         if: ${{ github.event_name != 'workflow_dispatch' || inputs.category_id == '' }}
         run: |
-          if git diff --quiet -- category-previews.json; then
-            echo "category-previews.json has no changes."
+          git add -- category-previews.json source-health.json
+          if git diff --cached --quiet; then
+            echo "No preview or health changes."
             exit 0
           fi
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add category-previews.json
-          git commit -m "chore: update category preview cache [skip ci]"
+          git commit -m "chore: update category previews and health [skip ci]"
           git push

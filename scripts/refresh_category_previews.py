@@ -14,6 +14,7 @@ sys.path.insert(0, str(SRC_DIR))
 from config_loader import load_category_config  # noqa: E402
 from preview_writer import build_preview_item  # noqa: E402
 from scraper import fetch_university_announcements  # noqa: E402
+from source_health import check_source  # noqa: E402
 
 
 def load_previews(path):
@@ -30,19 +31,11 @@ def refresh_previews(category_ids, labels, categories, previews, fetcher=None, m
 
     for category_id in category_ids:
         meta = categories[category_id]
-        try:
-            items = fetcher(
-                meta.get("url", ""),
-                labels.get(category_id, category_id),
-                meta.get("selectors"),
-            )
-        except Exception as exc:
-            results.append((category_id, "error", f"{type(exc).__name__}: {exc}"))
+        result = check_source(meta, labels.get(category_id, category_id), fetcher)
+        if not result.healthy:
+            results.append((category_id, result.status, result.error))
             continue
-
-        if not items and not meta.get("allowEmpty", False):
-            results.append((category_id, "unexpected_empty", "source returned no announcements"))
-            continue
+        items = result.items
 
         refreshed[category_id] = {
             "label": labels.get(category_id, category_id),
