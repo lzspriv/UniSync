@@ -92,7 +92,7 @@ HTML 來源必須同時符合 `allowEmpty: true` 與 `selectors.empty_selector` 
 
 Actions 摘要包含異常 ID、原因、最後成功時間、失敗次數、沿用預覽數與各階段耗時。分類累計耗時會重疊，請使用「擷取與合併」看實際經過時間。健康檔含時間戳，因此即使預覽未變，成功排程也可能產生新提交。
 
-[2026-12-29 靜默同步](https://github.com/lzspriv/UniSync/actions/runs/52532321861) 的 768 個分類中，732 個有公告、34 個確認為空，`cve_competition` 未找到公告或空列表標記、`mndirc_news` 憑證過期。這是單輪快照，最新狀態請查 [source-health.json](source-health.json)。
+各分類目前最新狀態請查閱 [source-health.json](source-health.json)；近期排程基準與待追蹤異常來源見[開發交接](HANDOFF.md)，來源修復背景見[爬蟲驗收報告](SCRAPER_REPORT.md)。
 
 ## 七天觀察報告
 
@@ -102,6 +102,7 @@ Actions 摘要包含異常 ID、原因、最後成功時間、失敗次數、沿
 - 預定台北時間 2027-01-05 23:47 結算，讓最後一輪有時間完成。若排程延遲、未啟動或仍有未完成工作，選 **Run workflow**，指定 `main` 重新產生同一區間的報告。提前執行只會顯示截至當時的資料。排程不支援指定年份，工作流程限制僅 2027 年自動產生報告；結算後可移除 `schedule`。
 - 成功率目標 95%、逾時取消 0 次、最大間隔 6 小時，且至少 95% 成功輪次在原 768 個分類中有 730 個可用。只計原 ID 與來源網址未變且狀態是 `ok` 或 `expected_empty` 的分類。每輪依執行紀錄中實際產生的快取 commit 讀取快照，不拿最新快照替代歷史資料。
 - 請在 GitHub 保留紀錄期間執行。缺少工作紀錄、快照或推播摘要會標為待驗收；未確認真實收件及登入的項目，仍須另行核對。
+- **重設觀察窗**：此工具評估固定區間而非滾動週報，重跑只會重算原區間。若需開啟新一輪七天觀察，請先在 [HANDOFF.md](HANDOFF.md) 保留舊輪結果，再一併更新 [scripts/observation_report.py](scripts/observation_report.py)（基準 commit、起訖時間、觀察前最後一次成功時間）、[.github/workflows/observation.yml](.github/workflows/observation.yml)（排程日期與年份判斷）、[tests/test_observation_report.py](tests/test_observation_report.py) 與本節說明。
 
 ## 訂閱與推播驗證
 

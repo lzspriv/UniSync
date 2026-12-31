@@ -11,6 +11,16 @@ UniSync 是一個針對國立臺灣師範大學公告來源設計的公告同步
 - Supabase 後端：儲存使用者、訂閱偏好、公告資料與全域關鍵字。
 - GitHub Actions 自動化：設定為每小時整點排程，實際啟動及完成時間以執行紀錄為準。
 
+## 文檔導覽
+
+| 文檔 | 用途 |
+| --- | --- |
+| [README.md](README.md) | 專案總覽、系統架構、本機快速啟動與目錄結構 |
+| [HANDOFF.md](HANDOFF.md) | 開發交接主檔：目前進度、待驗收項目、試用門檻與程式碼修改入口 |
+| [CONFIG_MAINTENANCE.md](CONFIG_MAINTENANCE.md) | 設定與維運操作說明：來源規則、唯讀檢查、七天觀察報告、推播重試與資料庫維護 |
+| [SCRAPER_REPORT.md](SCRAPER_REPORT.md) | 爬蟲可靠性修復（766 / 768 可用）與並行擷取、批次查重效能驗收紀錄 |
+| [AGENTS.md](AGENTS.md) | AI 代理與開發者協作守則 |
+
 ## 專案特色
 
 - 支援大量校內來源：目前設定檔包含 768 個公告分類、46 組 selector preset。見[爬蟲驗收報告](SCRAPER_REPORT.md)。
@@ -102,9 +112,7 @@ GitHub Actions 執行爬蟲時需要使用 Supabase service role key，請放在
 3. 若網站格式特殊，新增或調整 `selectors.parser`。
 4. 新增或移除分類時先執行 `python scripts/sync_category_previews.py`，再做設定檢查。
 
-更完整的維護規則請看：
-
-- `CONFIG_MAINTENANCE.md`
+更完整的維護規則請看 [CONFIG_MAINTENANCE.md](CONFIG_MAINTENANCE.md)。
 
 ## 本機開發
 
@@ -133,6 +141,8 @@ python -m pytest -q -p no:cacheprovider tests
 python scripts\check_all_sources.py --category-id gismee_news
 ```
 
+若修改前端訂閱或選單邏輯，可另跑瀏覽器隔離測試 `node --test tests/subscriptions.test.cjs`（環境需求見[設定維護指南](CONFIG_MAINTENANCE.md#訂閱與推播驗證)）。
+
 ### 4. 執行爬蟲同步
 
 注意：此步驟會寫入 Supabase、更新本機快取，且可能實際通知訂閱者。測試來源請用上一步的唯讀指令。
@@ -154,18 +164,11 @@ python src\main.py
 
 ## GitHub Actions
 
-自動排程位於：
+自動化工作流程位於 `.github/workflows/`：
 
-- `.github/workflows/scrape.yml`
-
-目前設定：
-
-- 設定每小時整點排程，工作上限 45 分鐘。
-- 執行 `scripts/validate_config.py`。
-- 手動輸入 `category_id` 只檢查該分類，填 `all` 唯讀檢查全部來源。留空或定時執行會寫入正式資料庫。
-- 第一次 Actions 同步（尚無 `source-health.json`）或手動勾選 `silent` 時會靜默寫入，不發送通知。首次成功提交健康紀錄後，後續排程正常通知。靜默期間寫入的公告不會補發。
-- 摘要列出來源健康、失敗詳情及耗時。完整同步成功後自動提交有變動的預覽與健康紀錄。
-- 預覽快取 commit 使用 `[skip ci]`，避免更新快取又再次觸發 CI。
+- **`scrape.yml`（UniSync Auto Scraper）**：每小時整點排程（上限 45 分鐘），先驗證設定再抓取公告、寫入 Supabase、發送通知，並以 `[skip ci]` 自動提交有變動的 `category-previews.json` 與 `source-health.json`。手動觸發時填入 `category_id`（單一 ID 或 `all`）為唯讀檢查；勾選 `silent`（或尚無非空 `source-health.json` 時）為靜默寫入不推播。操作細節見[設定維護指南](CONFIG_MAINTENANCE.md#實站來源檢查)。
+- **`ci.yml`（CI）**：於 PR、推送 `main` 或手動觸發時執行設定驗證、Python 測試套件與語法編譯檢查。
+- **`observation.yml`（UniSync Seven-Day Report）**：唯讀統計指定七天觀察窗內的排程紀錄與歷史健康快照，輸出驗收摘要，不連資料庫也不爬校網。詳見[設定維護指南](CONFIG_MAINTENANCE.md#七天觀察報告)。
 
 ## 通知邏輯
 
@@ -178,7 +181,7 @@ python src\main.py
 
 依臺北時間，早於今天往前 10 天的公告只補登，不通知，置頂也不例外。剛好 10 天仍可通知。未知或無法解析的日期不填入今天，另列為日期未知，仍可觸發。
 
-Actions 摘要按管道列出平台接受、失敗、結果不明和重試次數。平台接受不代表使用者已讀。僅在同一輪對連線建立逾時或短期限流的接收端重試一次，不跨排程補發。詳見[維護指南](CONFIG_MAINTENANCE.md#訂閱與推播驗證)。
+Actions 摘要按管道匿名統計平台接受、失敗、結果不明與同輪重試次數，不跨排程補發。重試條件與投遞邊界詳見[設定維護指南](CONFIG_MAINTENANCE.md#訂閱與推播驗證)。
 
 目前支援：
 
@@ -194,29 +197,48 @@ Actions 摘要按管道列出平台接受、失敗、結果不明和重試次數
 
 ```text
 UniSync/
-├── .github/workflows/scrape.yml      # GitHub Actions 自動爬蟲
-├── config/university-config.json     # 公告來源與前端選單設定
+├── .github/workflows/
+│   ├── ci.yml                        # 設定驗證、Python 測試與語法檢查
+│   ├── observation.yml               # 七天觀察期唯讀統計報告
+│   └── scrape.yml                    # 每小時自動爬蟲與手動唯讀抽查
+├── config/university-config.json     # 公告來源、selector preset 與前端選單設定
 ├── css/style.css                     # 前端樣式
-├── js/auth.js                        # 登入、通知偏好、訂閱同步
-├── js/keywords.js                    # 全域關鍵字管理
-├── js/main.js                        # 選單、預覽、Live Feed
-├── js/menu-data.js                   # 載入選單設定
-├── scripts/validate_config.py        # 設定檔驗證
-├── scripts/test_telegram_notification.py
-├── scripts/check_all_sources.py      # 唯讀檢查
-├── src/source_runner.py              # 分組、並行與穩定排序
-├── src/source_health.py              # 來源狀態與 Actions 摘要
-├── src/main.py                       # 爬蟲同步入口
-├── src/scraper.py                    # 解析器分派
-├── src/scrapers/                     # 通用與各站專用解析器
-├── src/notifier.py                   # Discord / Telegram 通知
-├── src/delivery.py                   # 接收端重試和匿名結果統計
-├── src/announcement_repository.py    # Supabase announcement 寫入與查詢
-├── src/announcement_identity.py      # 公告 URL 正規化與去重
-├── src/preview_writer.py             # 預覽快取輸出
-├── category-previews.json            # 前端公告預覽快取
-├── source-health.json                # 首次正式同步後產生
-└── index.html                        # 前端入口
+├── js/
+│   ├── auth.js                       # 登入、通知偏好、訂閱同步
+│   ├── keywords.js                   # 全域關鍵字管理
+│   ├── main.js                       # 選單、預覽、Live Feed
+│   └── menu-data.js                  # 載入選單設定
+├── scripts/
+│   ├── check_all_sources.py          # 實站唯讀健康檢查
+│   ├── observation_report.py         # 七天排程與健康快照統計
+│   ├── refresh_category_previews.py  # 更新指定分類預覽快取
+│   ├── sync_category_previews.py     # 增刪分類後對齊預覽結構
+│   ├── test_telegram_notification.py # Telegram 本機實送測試
+│   └── validate_config.py            # 設定檔與預覽結構驗證
+├── src/
+│   ├── main.py                       # 爬蟲同步主流程入口
+│   ├── config_loader.py              # 設定讀取與 preset 展開
+│   ├── source_runner.py              # 按主機分組並行與穩定排序
+│   ├── source_health.py              # 來源健康判定與 Actions 摘要
+│   ├── scraper.py                    # 解析器分派
+│   ├── scraper_http.py               # HTTP 連線與 TLS 處理
+│   ├── scraper_parsing.py            # 共用 HTML 欄位與置頂解析
+│   ├── scrapers/                     # 通用與各站專用解析器
+│   ├── announcement_identity.py      # 公告 URL 正規化與跨分類合併
+│   ├── announcement_repository.py    # Supabase 批次查重與分類寫入
+│   ├── notifier.py                   # 訂閱／關鍵字比對與通知組裝
+│   ├── delivery.py                   # 接收端單次重試與匿名結果統計
+│   ├── preview_writer.py             # 預覽快取輸出與失敗保護
+│   └── date_utils.py                 # 日期正規化與新鮮度計算
+├── tests/                            # Python pytest 測試與前端 Playwright 隔離測試
+├── AGENTS.md                         # AI 代理與開發者接手守則
+├── HANDOFF.md                        # 開發交接主檔與待驗收清單
+├── CONFIG_MAINTENANCE.md             # 設定與日常維運操作指南
+├── SCRAPER_REPORT.md                 # 爬蟲可靠性與效能專項驗收報告
+├── category-previews.json            # 前端各分類最新公告預覽快取
+├── source-health.json                # 各分類最新健康狀態與連續失敗紀錄
+├── index.html                        # 正式靜態前端入口
+└── Dashboard_Preview.html            # 早期獨立 UI 原型
 ```
 
 ## 已知限制
@@ -234,7 +256,7 @@ UniSync/
 - 提供 RSS feed。
 - 在後台顯示各來源健康狀態與最近爬取時間。
 - 增加使用者端通知測試按鈕。
-- 補上更多單元測試與整合測試。
+- 將前端瀏覽器隔離測試納入 CI，並補齊可重建空資料庫的初始化 SQL 腳本。
 
 ## 專案定位
 
